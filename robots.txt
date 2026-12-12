@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://thynkunlimitednews.com/sitemap.xml
+Sitemap: https://thynkunlimitednews.com/news-sitemap.xml
