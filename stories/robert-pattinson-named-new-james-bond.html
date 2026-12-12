@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-<meta name="color-scheme" content="light" />
+<meta name="color-scheme" content="light only" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <meta name="description" content="Robert Pattinson will succeed Daniel Craig as 007 in Denis Villeneuve’s Bond film for Amazon MGM Studios, announced on the franchise’s official account on…" />
 <meta name="theme-color" content="#ffffff" />
@@ -35,7 +35,7 @@
   --red:#d90429; --ink:#111; --grey:#5c5c5c; --line:#e3e3e3; --black:#0a0a0a;
   --bg:#fff; --surface:#fff; --body:#1c1c1c; --soft:#3d3d3d; --field:#cfcfcf;
   --inkstrip-bg:#faf7f0; --inkstrip-line:#e9e2d2; --inkstrip-text:#4c4638;
-  --toast-bg:#111; --toast-fg:#fff; color-scheme:light;
+  --toast-bg:#111; --toast-fg:#fff; color-scheme:only light;
   --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif; /* original --body/--display/--read */
   --ny:'Barlow Condensed','Arial Narrow','Helvetica Neue',Arial,sans-serif; /* original --ny: headlines, kickers, nav, ticker */
   --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
@@ -390,6 +390,7 @@ a.card,a.lead,a.cat-lead{display:block}
   gtag('js', new Date());
   gtag('config', 'G-0ZDNGDG13E');
 </script>
+<style id="force-light-only">/*force-light-only-start*/:root{color-scheme:only light!important;--bg:#fff!important;--surface:#fff!important}html{background:#fff!important;color-scheme:only light!important}body{background:#fff!important;color:#111!important}header.site,.drawer,main{background-color:#fff!important;color:#111!important}/*force-light-only-end*/</style>
 </head>
 <body>
 <header class="site" id="siteHeader">
@@ -490,7 +491,7 @@ function closeDrawer(){drawer.classList.remove('on');drawerBackdrop.classList.re
 drawer.setAttribute('aria-hidden','true');
 document.getElementById('burgerBtn').addEventListener('click',openDrawer);
 document.getElementById('drawerClose').addEventListener('click',closeDrawer);
-drawerBackdrop.addEventListener('click',closeDrawer);
+drawerBackdrop.addEventListener('click',closeDrawer);window.addEventListener('pageshow',closeDrawer);closeDrawer();
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeDrawer();}});
 document.addEventListener('gesturestart',function(e){e.preventDefault();});
 /* drawer: highlight current / tapped section in red (no arrows) */
