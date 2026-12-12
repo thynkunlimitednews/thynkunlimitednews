@@ -343,6 +343,26 @@ a.card,a.lead,a.cat-lead{display:block}
 .promo-related a:hover{text-decoration:underline}
 .ink-grid a{display:block}
 .view{display:block}
+
+
+/*ticker-cinematic-start*/
+.ticker{position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(217,4,41,.55),0 6px 22px rgba(0,0,0,.22)}
+.ticker::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.20) 50%,transparent 65%);transform:translateX(-120%);opacity:0;z-index:3}
+.ticker.cine-in::after{animation:cineSweep 1.1s ease both}
+@keyframes cineSweep{0%{transform:translateX(-120%);opacity:0}25%{opacity:1}100%{transform:translateX(120%);opacity:0}}
+.ticker-label{box-shadow:0 0 18px rgba(217,4,41,.75)}
+.ticker-label .dot{box-shadow:0 0 10px #fff,0 0 18px rgba(255,77,109,.9)}
+.ticker-viewport{-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.ticker.cine-mode .ticker-track{animation:none;width:100%;min-width:0}
+.ticker.cine-mode .tick-item{display:none;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.ticker.cine-mode .tick-item.cine-current{display:flex;animation:cineItem .85s cubic-bezier(.16,1,.3,1) both}
+.ticker.cine-mode .tick-item.cine-leaving{display:flex;animation:cineLeave .45s ease both}
+@keyframes cineItem{0%{opacity:0;transform:translateX(46px) translateY(10px) scale(.97);filter:blur(6px) brightness(1.8);text-shadow:0 0 18px rgba(245,197,24,.95),0 0 34px rgba(217,4,41,.85)}55%{opacity:1;filter:blur(0) brightness(1.15);text-shadow:0 0 14px rgba(245,197,24,.65)}100%{opacity:1;transform:translateX(0) translateY(0) scale(1);filter:none;text-shadow:none}}
+@keyframes cineLeave{0%{opacity:1;transform:translateX(0);filter:none}100%{opacity:0;transform:translateX(-46px) translateY(-8px) scale(.98);filter:blur(6px) brightness(1.6);text-shadow:0 0 16px rgba(217,4,41,.8)}}
+.ticker-track .tick-item{transition:text-shadow .3s ease}
+.ticker-track .tick-item:hover{text-shadow:0 0 12px rgba(245,197,24,.85)}
+@media(prefers-reduced-motion:reduce){.ticker.cine-mode .tick-item.cine-current,.ticker.cine-mode .tick-item.cine-leaving,.ticker.cine-in::after{animation:none}}
+/*ticker-cinematic-end*/
 </style>
 <meta name="google-adsense-account" content="ca-pub-8499064176902152">
 <!-- Google tag (gtag.js) -->
@@ -379,7 +399,7 @@ a.card,a.lead,a.cat-lead{display:block}
 </header>
 <div class="ticker" id="ticker">
   <div class="ticker-label"><span class="dot"></span>BREAKING</div>
-  <div class="ticker-viewport"><div class="ticker-track" id="tickerTrack"><a class="tick-item" href="../stories/uae-eisenkot.html">UAE Leaders Congratulate Israel&#x27;s New Prime Minister Eisenkot</a><a class="tick-item" href="../stories/punch-flowers.html">Fans Mourn Punch With Flowers at Ichikawa Zoo</a><a class="tick-item" href="../stories/barrack-baghdad-erbil.html">US Envoy Tom Barrack to Join Baghdad-Erbil Dialogue</a><a class="tick-item" href="../stories/cuba-pressure.html">U.S. Steps Up Pressure to Change Cuban Leadership, Reports Say</a><a class="tick-item" href="../stories/sisi-peace.html">Sisi Reaffirms Egypt&#x27;s Commitment to Peace With Israel</a><a class="tick-item" href="../stories/serbia-blast.html">Seven Killed in Serbia Explosives Plant Blast</a><a class="tick-item" href="../stories/milwaukee-mosque.html">Armed Man Stops Gunman in Milwaukee Mosque Attack</a><a class="tick-item" href="../stories/jake-paul-bet.html">Jake Paul Bet $1 Million on &#x27;My Dentist&#x27; AJ — and Joshua Beat Fury</a><a class="tick-item" href="../stories/uae-eisenkot.html">UAE Leaders Congratulate Israel&#x27;s New Prime Minister Eisenkot</a><a class="tick-item" href="../stories/punch-flowers.html">Fans Mourn Punch With Flowers at Ichikawa Zoo</a><a class="tick-item" href="../stories/barrack-baghdad-erbil.html">US Envoy Tom Barrack to Join Baghdad-Erbil Dialogue</a><a class="tick-item" href="../stories/cuba-pressure.html">U.S. Steps Up Pressure to Change Cuban Leadership, Reports Say</a><a class="tick-item" href="../stories/sisi-peace.html">Sisi Reaffirms Egypt&#x27;s Commitment to Peace With Israel</a><a class="tick-item" href="../stories/serbia-blast.html">Seven Killed in Serbia Explosives Plant Blast</a><a class="tick-item" href="../stories/milwaukee-mosque.html">Armed Man Stops Gunman in Milwaukee Mosque Attack</a><a class="tick-item" href="../stories/jake-paul-bet.html">Jake Paul Bet $1 Million on &#x27;My Dentist&#x27; AJ — and Joshua Beat Fury</a></div></div>
+  <div class="ticker-viewport"><div class="ticker-track" id="tickerTrack"><a class="tick-item" href="../stories/serbia-blast.html">Seven Killed in Serbia Explosives Plant Blast</a><a class="tick-item" href="../stories/barrack-baghdad-erbil.html">US Envoy Tom Barrack to Join Baghdad-Erbil Dialogue</a><a class="tick-item" href="../stories/uae-eisenkot.html">UAE Leaders Congratulate Israel&#x27;s New Prime Minister Eisenkot</a><a class="tick-item" href="../stories/milwaukee-mosque.html">Armed Man Stops Gunman in Milwaukee Mosque Attack</a><a class="tick-item" href="../stories/beirut-protests.html">Hezbollah Supporters Block Beirut Roads as Protests Enter 11th Day</a><a class="tick-item" href="../stories/cuba-pressure.html">U.S. Steps Up Pressure to Change Cuban Leadership, Reports Say</a><a class="tick-item" href="../stories/sisi-peace.html">Sisi Reaffirms Egypt&#x27;s Commitment to Peace With Israel</a><a class="tick-item" href="../stories/punch-flowers.html">Fans Mourn Punch With Flowers at Ichikawa Zoo</a><a class="tick-item" href="../stories/serbia-blast.html">Seven Killed in Serbia Explosives Plant Blast</a><a class="tick-item" href="../stories/barrack-baghdad-erbil.html">US Envoy Tom Barrack to Join Baghdad-Erbil Dialogue</a><a class="tick-item" href="../stories/uae-eisenkot.html">UAE Leaders Congratulate Israel&#x27;s New Prime Minister Eisenkot</a><a class="tick-item" href="../stories/milwaukee-mosque.html">Armed Man Stops Gunman in Milwaukee Mosque Attack</a><a class="tick-item" href="../stories/beirut-protests.html">Hezbollah Supporters Block Beirut Roads as Protests Enter 11th Day</a><a class="tick-item" href="../stories/cuba-pressure.html">U.S. Steps Up Pressure to Change Cuban Leadership, Reports Say</a><a class="tick-item" href="../stories/sisi-peace.html">Sisi Reaffirms Egypt&#x27;s Commitment to Peace With Israel</a><a class="tick-item" href="../stories/punch-flowers.html">Fans Mourn Punch With Flowers at Ichikawa Zoo</a></div></div>
   <button class="ticker-close" id="tickerClose" aria-label="Dismiss breaking news ticker">✕</button>
 </div>
 <main class="view on"><div class="article"><a class="back-btn" href="../index.html">← All stories</a><div><span class="pill">Tech</span></div><h1>One Small Step for Spud: Oregon Scientists Grow Potatoes in Fake Moon Dust</h1><p class="standfirst">Potatoes completed their full life cycle in simulated lunar soil when it was mixed with compost, Oregon State University researchers report, a step toward feeding future moon bases.</p><div class="byline"><span class="who">By Jay Altaf</span><span class="when">November 24, 2026</span><span class="when">2 min read</span><span class="when">Thynk Unlimited News</span></div><figure class="hero-img"><img src="../assets/stories/one-small-step-for-spud-oregon-scientists-grow-potatoes-in-fake-moon-dust.jpg" alt="Ink illustration: One Small Step for Spud: Oregon Scientists Grow Potatoes in Fake Moon Dust" /><figcaption>Illustration: Thynk Unlimited ink desk.</figcaption></figure><div class="body-copy"><p>Researchers at Oregon State University have grown potatoes through their entire life cycle in simulated moon soil, and reported that the best mix performed about as well as ordinary soil. The NASA-funded findings were published on November 20, 2026: a blend of simulated lunar regolith with 30 percent vermicompost matched Earth-grown potatoes in performance.</p><p>&quot;We found that potatoes can complete their entire life cycle in simulated lunar soil when supplemented with organic matter,&quot; said Aymeric Goyer, an associate professor of botany and plant pathology and the study&#x27;s lead. &quot;That&#x27;s an important step toward developing reliable food production systems.&quot; Postdoctoral researcher David Handy said the compost seems to ease the harmful effects of lunar dust: &quot;We believe the compost helps balance some of the toxicity we see in lunar regolith,&quot; he said.</p><p>The team tested five types of simulated regolith, modelled on both the moon&#x27;s dark mare plains and its bright highlands, adding different amounts of vermicompost. Real lunar soil is sharp, glassy and low in organic matter, which makes it a poor growing medium without help.</p><p>The potato is a favourite of space-farming researchers because it is calorie-rich and easy to grow from tubers; it was the crop in the 2015 film &quot;The Martian,&quot; and the International Potato Center has run Mars-simulation experiments in Peru.</p><p>The result comes with limits. The soil was a simulant, not real moon dirt, the report does not give yield figures, and whether the potatoes would be safe to eat given the metals in real regolith was not addressed in the coverage reviewed.</p></div><div class="sources"><h3>Sources</h3><ul><li><a href="https://www.space.com/astronomy/moon/will-astronauts-farm-on-the-moon-scientists-successfully-grow-potatoes-in-simulated-lunar-dust" target="_blank" rel="noopener">Space.com: Will astronauts farm on the moon? Scientists successfully grow potatoes in simulated lunar dust</a></li><li><a href="https://agsci.oregonstate.edu/group/184/study-finds-potatoes-grown-simulated-lunar-soil-match-earth-grown-performance" target="_blank" rel="noopener">Oregon State University: Potatoes grown in simulated lunar soil match Earth-grown performance</a></li><li><a href="https://www.arabnews.com/offbeat/scientists-succeed-in-growing-potatoes-in-simulated-moon-soil-3012994" target="_blank" rel="noopener">Arab News: Scientists succeed in growing potatoes in simulated moon soil</a></li></ul></div><div class="share-row"><span class="lbl">Share</span><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fthynkunlimitednews.com%2Fstories%2Fone-small-step-for-spud-oregon-scientists-grow-potatoes-in-fake-moon-dust.html" target="_blank" rel="noopener">LinkedIn</a><a href="https://twitter.com/intent/tweet?text=One%20Small%20Step%20for%20Spud%3A%20Oregon%20Scientists%20Grow%20Potatoes%20in%20Fake%20Moon%20Dust%20%E2%80%94%20Thynk%20Unlimited%20News&amp;url=https%3A%2F%2Fthynkunlimitednews.com%2Fstories%2Fone-small-step-for-spud-oregon-scientists-grow-potatoes-in-fake-moon-dust.html" target="_blank" rel="noopener">X</a><a href="https://wa.me/?text=One%20Small%20Step%20for%20Spud%3A%20Oregon%20Scientists%20Grow%20Potatoes%20in%20Fake%20Moon%20Dust%20%E2%80%94%20Thynk%20Unlimited%20News%0Ahttps%3A//thynkunlimitednews.com/stories/one-small-step-for-spud-oregon-scientists-grow-potatoes-in-fake-moon-dust.html" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:?subject=One%20Small%20Step%20for%20Spud%3A%20Oregon%20Scientists%20Grow%20Potatoes%20in%20Fake%20Moon%20Dust&amp;body=One%20Small%20Step%20for%20Spud%3A%20Oregon%20Scientists%20Grow%20Potatoes%20in%20Fake%20Moon%20Dust%20%E2%80%94%20Thynk%20Unlimited%20News%0Ahttps%3A//thynkunlimitednews.com/stories/one-small-step-for-spud-oregon-scientists-grow-potatoes-in-fake-moon-dust.html">Email</a><button id="copyLink" data-copy="One Small Step for Spud: Oregon Scientists Grow Potatoes in Fake Moon Dust — Thynk Unlimited News
@@ -483,5 +503,44 @@ document.querySelectorAll('.faq-q').forEach(function(q){
     var item=q.parentElement,open=item.classList.toggle('open');
     q.setAttribute('aria-expanded',open);});});
 </script>
+
+
+<!--ticker-cinematic-js-start--><script>
+(function(){
+  var ticker=document.getElementById('ticker'),track=document.getElementById('tickerTrack');
+  if(!ticker||!track)return;
+  var items=[].slice.call(track.querySelectorAll('.tick-item'));
+  if(!items.length)return;
+  var half=items.length/2,pool=items;
+  if(items.length%2===0&&items.slice(0,half).every(function(a,i){
+    return a.getAttribute('href')===items[i+half].getAttribute('href')&&a.textContent===items[i+half].textContent;})){
+    pool=items.slice(0,half);
+  }
+  track.innerHTML='';pool.forEach(function(a){track.appendChild(a.cloneNode(true));});
+  pool=[].slice.call(track.querySelectorAll('.tick-item'));
+  ticker.classList.add('cine-mode');
+  var idx=0,timer=null,paused=false;
+  function show(i){
+    pool.forEach(function(a){a.classList.remove('cine-current','cine-leaving');});
+    idx=((i%pool.length)+pool.length)%pool.length;
+    pool[idx].classList.add('cine-current');
+    ticker.classList.remove('cine-in');void ticker.offsetWidth;ticker.classList.add('cine-in');
+    setTimeout(function(){ticker.classList.remove('cine-in');},1200);
+  }
+  function schedule(){
+    clearTimeout(timer);
+    if(paused||pool.length<2)return;
+    timer=setTimeout(function(){
+      pool[idx].classList.remove('cine-current');pool[idx].classList.add('cine-leaving');
+      timer=setTimeout(function(){show(idx+1);schedule();},450);
+    },4550);
+  }
+  ticker.addEventListener('mouseenter',function(){paused=true;clearTimeout(timer);});
+  ticker.addEventListener('mouseleave',function(){paused=false;show(idx);schedule();});
+  ticker.addEventListener('focusin',function(){paused=true;clearTimeout(timer);});
+  ticker.addEventListener('focusout',function(){paused=false;schedule();});
+  show(Math.floor(Date.now()/3600000)%pool.length);schedule();
+})();
+</script><!--ticker-cinematic-js-end-->
 </body>
 </html>
