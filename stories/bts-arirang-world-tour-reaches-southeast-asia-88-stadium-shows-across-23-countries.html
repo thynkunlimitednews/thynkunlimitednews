@@ -343,6 +343,26 @@ a.card,a.lead,a.cat-lead{display:block}
 .promo-related a:hover{text-decoration:underline}
 .ink-grid a{display:block}
 .view{display:block}
+
+
+/*ticker-cinematic-start*/
+.ticker{position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(217,4,41,.55),0 6px 22px rgba(0,0,0,.22)}
+.ticker::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.20) 50%,transparent 65%);transform:translateX(-120%);opacity:0;z-index:3}
+.ticker.cine-in::after{animation:cineSweep 1.1s ease both}
+@keyframes cineSweep{0%{transform:translateX(-120%);opacity:0}25%{opacity:1}100%{transform:translateX(120%);opacity:0}}
+.ticker-label{box-shadow:0 0 18px rgba(217,4,41,.75)}
+.ticker-label .dot{box-shadow:0 0 10px #fff,0 0 18px rgba(255,77,109,.9)}
+.ticker-viewport{-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.ticker.cine-mode .ticker-track{animation:none;width:100%;min-width:0}
+.ticker.cine-mode .tick-item{display:none;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.ticker.cine-mode .tick-item.cine-current{display:flex;animation:cineItem .85s cubic-bezier(.16,1,.3,1) both}
+.ticker.cine-mode .tick-item.cine-leaving{display:flex;animation:cineLeave .45s ease both}
+@keyframes cineItem{0%{opacity:0;transform:translateX(46px) translateY(10px) scale(.97);filter:blur(6px) brightness(1.8);text-shadow:0 0 18px rgba(245,197,24,.95),0 0 34px rgba(217,4,41,.85)}55%{opacity:1;filter:blur(0) brightness(1.15);text-shadow:0 0 14px rgba(245,197,24,.65)}100%{opacity:1;transform:translateX(0) translateY(0) scale(1);filter:none;text-shadow:none}}
+@keyframes cineLeave{0%{opacity:1;transform:translateX(0);filter:none}100%{opacity:0;transform:translateX(-46px) translateY(-8px) scale(.98);filter:blur(6px) brightness(1.6);text-shadow:0 0 16px rgba(217,4,41,.8)}}
+.ticker-track .tick-item{transition:text-shadow .3s ease}
+.ticker-track .tick-item:hover{text-shadow:0 0 12px rgba(245,197,24,.85)}
+@media(prefers-reduced-motion:reduce){.ticker.cine-mode .tick-item.cine-current,.ticker.cine-mode .tick-item.cine-leaving,.ticker.cine-in::after{animation:none}}
+/*ticker-cinematic-end*/
 </style>
 <meta name="google-adsense-account" content="ca-pub-8499064176902152">
 <!-- Google tag (gtag.js) -->
@@ -379,7 +399,7 @@ a.card,a.lead,a.cat-lead{display:block}
 </header>
 <div class="ticker" id="ticker">
   <div class="ticker-label"><span class="dot"></span>BREAKING</div>
-  <div class="ticker-viewport"><div class="ticker-track" id="tickerTrack"><a class="tick-item" href="../stories/uae-eisenkot.html">UAE Leaders Congratulate Israel&#x27;s New Prime Minister Eisenkot</a><a class="tick-item" href="../stories/punch-flowers.html">Fans Mourn Punch With Flowers at Ichikawa Zoo</a><a class="tick-item" href="../stories/barrack-baghdad-erbil.html">US Envoy Tom Barrack to Join Baghdad-Erbil Dialogue</a><a class="tick-item" href="../stories/cuba-pressure.html">U.S. Steps Up Pressure to Change Cuban Leadership, Reports Say</a><a class="tick-item" href="../stories/sisi-peace.html">Sisi Reaffirms Egypt&#x27;s Commitment to Peace With Israel</a><a class="tick-item" href="../stories/serbia-blast.html">Seven Killed in Serbia Explosives Plant Blast</a><a class="tick-item" href="../stories/milwaukee-mosque.html">Armed Man Stops Gunman in Milwaukee Mosque Attack</a><a class="tick-item" href="../stories/jake-paul-bet.html">Jake Paul Bet $1 Million on &#x27;My Dentist&#x27; AJ — and Joshua Beat Fury</a><a class="tick-item" href="../stories/uae-eisenkot.html">UAE Leaders Congratulate Israel&#x27;s New Prime Minister Eisenkot</a><a class="tick-item" href="../stories/punch-flowers.html">Fans Mourn Punch With Flowers at Ichikawa Zoo</a><a class="tick-item" href="../stories/barrack-baghdad-erbil.html">US Envoy Tom Barrack to Join Baghdad-Erbil Dialogue</a><a class="tick-item" href="../stories/cuba-pressure.html">U.S. Steps Up Pressure to Change Cuban Leadership, Reports Say</a><a class="tick-item" href="../stories/sisi-peace.html">Sisi Reaffirms Egypt&#x27;s Commitment to Peace With Israel</a><a class="tick-item" href="../stories/serbia-blast.html">Seven Killed in Serbia Explosives Plant Blast</a><a class="tick-item" href="../stories/milwaukee-mosque.html">Armed Man Stops Gunman in Milwaukee Mosque Attack</a><a class="tick-item" href="../stories/jake-paul-bet.html">Jake Paul Bet $1 Million on &#x27;My Dentist&#x27; AJ — and Joshua Beat Fury</a></div></div>
+  <div class="ticker-viewport"><div class="ticker-track" id="tickerTrack"><a class="tick-item" href="../stories/serbia-blast.html">Seven Killed in Serbia Explosives Plant Blast</a><a class="tick-item" href="../stories/barrack-baghdad-erbil.html">US Envoy Tom Barrack to Join Baghdad-Erbil Dialogue</a><a class="tick-item" href="../stories/uae-eisenkot.html">UAE Leaders Congratulate Israel&#x27;s New Prime Minister Eisenkot</a><a class="tick-item" href="../stories/milwaukee-mosque.html">Armed Man Stops Gunman in Milwaukee Mosque Attack</a><a class="tick-item" href="../stories/beirut-protests.html">Hezbollah Supporters Block Beirut Roads as Protests Enter 11th Day</a><a class="tick-item" href="../stories/cuba-pressure.html">U.S. Steps Up Pressure to Change Cuban Leadership, Reports Say</a><a class="tick-item" href="../stories/sisi-peace.html">Sisi Reaffirms Egypt&#x27;s Commitment to Peace With Israel</a><a class="tick-item" href="../stories/punch-flowers.html">Fans Mourn Punch With Flowers at Ichikawa Zoo</a><a class="tick-item" href="../stories/serbia-blast.html">Seven Killed in Serbia Explosives Plant Blast</a><a class="tick-item" href="../stories/barrack-baghdad-erbil.html">US Envoy Tom Barrack to Join Baghdad-Erbil Dialogue</a><a class="tick-item" href="../stories/uae-eisenkot.html">UAE Leaders Congratulate Israel&#x27;s New Prime Minister Eisenkot</a><a class="tick-item" href="../stories/milwaukee-mosque.html">Armed Man Stops Gunman in Milwaukee Mosque Attack</a><a class="tick-item" href="../stories/beirut-protests.html">Hezbollah Supporters Block Beirut Roads as Protests Enter 11th Day</a><a class="tick-item" href="../stories/cuba-pressure.html">U.S. Steps Up Pressure to Change Cuban Leadership, Reports Say</a><a class="tick-item" href="../stories/sisi-peace.html">Sisi Reaffirms Egypt&#x27;s Commitment to Peace With Israel</a><a class="tick-item" href="../stories/punch-flowers.html">Fans Mourn Punch With Flowers at Ichikawa Zoo</a></div></div>
   <button class="ticker-close" id="tickerClose" aria-label="Dismiss breaking news ticker">✕</button>
 </div>
 <main class="view on"><div class="article"><a class="back-btn" href="../index.html">← All stories</a><div><span class="pill">Entertainment</span></div><h1>BTS Arirang World Tour Sweeps Southeast Asia: 88 Stadium Shows Across 23 Countries and a Comeback Year to Remember</h1><p class="standfirst">The seven-member group&#x27;s first world tour since completing military service heads through Bangkok, Kuala Lumpur, Singapore and Jakarta before Australia and Hong Kong in 2027.</p><div class="byline"><span class="who">By Jay Altaf</span><span class="when">December 5, 2026</span><span class="when">2 min read</span><span class="when">Thynk Unlimited News</span></div><figure class="hero-img"><img src="../assets/stories/bts-arirang-world-tour-reaches-southeast-asia-88-stadium-shows-across-23-countries.jpg" alt="Ink illustration: BTS Arirang World Tour Sweeps Southeast Asia: 88 Stadium Shows Across 23 Countries and a Comeback Year to Remember" /><figcaption>Illustration: Thynk Unlimited ink desk.</figcaption></figure><div class="body-copy"><p>BTS are in the Southeast Asian stretch of their Arirang World Tour, with Bangkok scheduled for December 3 to 6, followed by Kuala Lumpur on December 12 and 13, Singapore from December 17 to 22 and Jakarta from December 26 to 29. The tour, which began April 9, 2026, in Goyang, South Korea, is due to finish in the Philippines on March 16, 2027.</p><p>The Arirang World Tour is the group&#x27;s sixth concert tour and supports their 2026 album Arirang. Wikipedia&#x27;s tour page lists 88 shows in 34 cities across 23 countries, all in stadiums, up from 79 when the run was announced in January as a 70-plus date tour promoted by Live Nation with a 360-degree, in-the-round stage. Several cities added dates after tickets sold out within hours, and more than 1.1 million people tried to buy tickets for Mexico City.</p><p>It is the group&#x27;s first headline tour since the 2021-22 Permission to Dance on Stage run, and the first since all seven members completed South Korea&#x27;s mandatory military service. Suga was released in June 2025 after serving as a social service agent, while the other six served in the army; the comeback album was set for March 20, 2026, after a break of nearly four years.</p><p>The itinerary has taken in Tokyo, North America, Europe, South America and the first Asian leg, with venue records reported at stadiums including Raymond James Stadium in Tampa, Allegiant Stadium in Las Vegas and Tottenham Hotspur Stadium in London. At Stanford Stadium on May 19, fans raised South Korean flags while singing &quot;Arirang&quot; during &quot;Body to Body,&quot; and the tour won Stage of the Year at the Melon Music Awards 2026.</p><p>Still to come are Melbourne on February 10 to 13, 2027, Sydney on February 20 and 21, Hong Kong from March 4 to 7 and Bocaue in the Philippines from March 13 to 16. Reports said in January that Middle East shows would be added, but no dates for the region appear on the published schedule. Schedules can change, so fans should check official channels for the latest dates.</p></div><div class="sources"><h3>Sources</h3><ul><li><a href="https://abc7.com/post/bts-2026-2027-tour-pop-band-announces-1st-world-returning-mandatory-military-service-see-locations-dates/18396584/" target="_blank" rel="noopener">ABC7: BTS 2026-2027 tour announced, locations and dates</a></li><li><a href="https://en.wikipedia.org/wiki/Arirang_World_Tour" target="_blank" rel="noopener">Wikipedia: Arirang World Tour</a></li><li><a href="https://news.livenationentertainment.com/news/pop-royalty-bts-announce-their-long-awaited-return-to-the-stage-with-massive-70-date-world-tour" target="_blank" rel="noopener">Live Nation: BTS announce their long-awaited return with a massive 70+ date world tour</a></li></ul></div><div class="share-row"><span class="lbl">Share</span><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fthynkunlimitednews.com%2Fstories%2Fbts-arirang-world-tour-reaches-southeast-asia-88-stadium-shows-across-23-countries.html" target="_blank" rel="noopener">LinkedIn</a><a href="https://twitter.com/intent/tweet?text=BTS%20Arirang%20World%20Tour%20Sweeps%20Southeast%20Asia%3A%2088%20Stadium%20Shows%20Across%2023%20Countries%20and%20a%20Comeback%20Year%20to%20Remember%20%E2%80%94%20Thynk%20Unlimited%20News&amp;url=https%3A%2F%2Fthynkunlimitednews.com%2Fstories%2Fbts-arirang-world-tour-reaches-southeast-asia-88-stadium-shows-across-23-countries.html" target="_blank" rel="noopener">X</a><a href="https://wa.me/?text=BTS%20Arirang%20World%20Tour%20Sweeps%20Southeast%20Asia%3A%2088%20Stadium%20Shows%20Across%2023%20Countries%20and%20a%20Comeback%20Year%20to%20Remember%20%E2%80%94%20Thynk%20Unlimited%20News%0Ahttps%3A//thynkunlimitednews.com/stories/bts-arirang-world-tour-reaches-southeast-asia-88-stadium-shows-across-23-countries.html" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:?subject=BTS%20Arirang%20World%20Tour%20Sweeps%20Southeast%20Asia%3A%2088%20Stadium%20Shows%20Across%2023%20Countries%20and%20a%20Comeback%20Year%20to%20Remember&amp;body=BTS%20Arirang%20World%20Tour%20Sweeps%20Southeast%20Asia%3A%2088%20Stadium%20Shows%20Across%2023%20Countries%20and%20a%20Comeback%20Year%20to%20Remember%20%E2%80%94%20Thynk%20Unlimited%20News%0Ahttps%3A//thynkunlimitednews.com/stories/bts-arirang-world-tour-reaches-southeast-asia-88-stadium-shows-across-23-countries.html">Email</a><button id="copyLink" data-copy="BTS Arirang World Tour Sweeps Southeast Asia: 88 Stadium Shows Across 23 Countries and a Comeback Year to Remember — Thynk Unlimited News
@@ -483,5 +503,44 @@ document.querySelectorAll('.faq-q').forEach(function(q){
     var item=q.parentElement,open=item.classList.toggle('open');
     q.setAttribute('aria-expanded',open);});});
 </script>
+
+
+<!--ticker-cinematic-js-start--><script>
+(function(){
+  var ticker=document.getElementById('ticker'),track=document.getElementById('tickerTrack');
+  if(!ticker||!track)return;
+  var items=[].slice.call(track.querySelectorAll('.tick-item'));
+  if(!items.length)return;
+  var half=items.length/2,pool=items;
+  if(items.length%2===0&&items.slice(0,half).every(function(a,i){
+    return a.getAttribute('href')===items[i+half].getAttribute('href')&&a.textContent===items[i+half].textContent;})){
+    pool=items.slice(0,half);
+  }
+  track.innerHTML='';pool.forEach(function(a){track.appendChild(a.cloneNode(true));});
+  pool=[].slice.call(track.querySelectorAll('.tick-item'));
+  ticker.classList.add('cine-mode');
+  var idx=0,timer=null,paused=false;
+  function show(i){
+    pool.forEach(function(a){a.classList.remove('cine-current','cine-leaving');});
+    idx=((i%pool.length)+pool.length)%pool.length;
+    pool[idx].classList.add('cine-current');
+    ticker.classList.remove('cine-in');void ticker.offsetWidth;ticker.classList.add('cine-in');
+    setTimeout(function(){ticker.classList.remove('cine-in');},1200);
+  }
+  function schedule(){
+    clearTimeout(timer);
+    if(paused||pool.length<2)return;
+    timer=setTimeout(function(){
+      pool[idx].classList.remove('cine-current');pool[idx].classList.add('cine-leaving');
+      timer=setTimeout(function(){show(idx+1);schedule();},450);
+    },4550);
+  }
+  ticker.addEventListener('mouseenter',function(){paused=true;clearTimeout(timer);});
+  ticker.addEventListener('mouseleave',function(){paused=false;show(idx);schedule();});
+  ticker.addEventListener('focusin',function(){paused=true;clearTimeout(timer);});
+  ticker.addEventListener('focusout',function(){paused=false;schedule();});
+  show(Math.floor(Date.now()/3600000)%pool.length);schedule();
+})();
+</script><!--ticker-cinematic-js-end-->
 </body>
 </html>
