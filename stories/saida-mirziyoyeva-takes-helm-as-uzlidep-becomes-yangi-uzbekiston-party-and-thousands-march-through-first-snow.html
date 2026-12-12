@@ -343,6 +343,26 @@ a.card,a.lead,a.cat-lead{display:block}
 .promo-related a:hover{text-decoration:underline}
 .ink-grid a{display:block}
 .view{display:block}
+
+
+/*ticker-cinematic-start*/
+.ticker{position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(217,4,41,.55),0 6px 22px rgba(0,0,0,.22)}
+.ticker::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.20) 50%,transparent 65%);transform:translateX(-120%);opacity:0;z-index:3}
+.ticker.cine-in::after{animation:cineSweep 1.1s ease both}
+@keyframes cineSweep{0%{transform:translateX(-120%);opacity:0}25%{opacity:1}100%{transform:translateX(120%);opacity:0}}
+.ticker-label{box-shadow:0 0 18px rgba(217,4,41,.75)}
+.ticker-label .dot{box-shadow:0 0 10px #fff,0 0 18px rgba(255,77,109,.9)}
+.ticker-viewport{-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.ticker.cine-mode .ticker-track{animation:none;width:100%;min-width:0}
+.ticker.cine-mode .tick-item{display:none;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.ticker.cine-mode .tick-item.cine-current{display:flex;animation:cineItem .85s cubic-bezier(.16,1,.3,1) both}
+.ticker.cine-mode .tick-item.cine-leaving{display:flex;animation:cineLeave .45s ease both}
+@keyframes cineItem{0%{opacity:0;transform:translateX(46px) translateY(10px) scale(.97);filter:blur(6px) brightness(1.8);text-shadow:0 0 18px rgba(245,197,24,.95),0 0 34px rgba(217,4,41,.85)}55%{opacity:1;filter:blur(0) brightness(1.15);text-shadow:0 0 14px rgba(245,197,24,.65)}100%{opacity:1;transform:translateX(0) translateY(0) scale(1);filter:none;text-shadow:none}}
+@keyframes cineLeave{0%{opacity:1;transform:translateX(0);filter:none}100%{opacity:0;transform:translateX(-46px) translateY(-8px) scale(.98);filter:blur(6px) brightness(1.6);text-shadow:0 0 16px rgba(217,4,41,.8)}}
+.ticker-track .tick-item{transition:text-shadow .3s ease}
+.ticker-track .tick-item:hover{text-shadow:0 0 12px rgba(245,197,24,.85)}
+@media(prefers-reduced-motion:reduce){.ticker.cine-mode .tick-item.cine-current,.ticker.cine-mode .tick-item.cine-leaving,.ticker.cine-in::after{animation:none}}
+/*ticker-cinematic-end*/
 </style>
 <meta name="google-adsense-account" content="ca-pub-8499064176902152">
 <!-- Google tag (gtag.js) -->
@@ -379,7 +399,7 @@ a.card,a.lead,a.cat-lead{display:block}
 </header>
 <div class="ticker" id="ticker">
   <div class="ticker-label"><span class="dot"></span>BREAKING</div>
-  <div class="ticker-viewport"><div class="ticker-track" id="tickerTrack"><a class="tick-item" href="../stories/barrack-baghdad-erbil.html">US Envoy Tom Barrack to Join Baghdad-Erbil Dialogue</a><a class="tick-item" href="../stories/serbia-blast.html">Seven Killed in Serbia Explosives Plant Blast</a><a class="tick-item" href="../stories/jake-paul-bet.html">Jake Paul Bet $1 Million on &#x27;My Dentist&#x27; AJ — and Joshua Beat Fury</a><a class="tick-item" href="../stories/beirut-protests.html">Hezbollah Supporters Block Beirut Roads as Protests Enter 11th Day</a><a class="tick-item" href="../stories/milwaukee-mosque.html">Armed Man Stops Gunman in Milwaukee Mosque Attack</a><a class="tick-item" href="../stories/cuba-pressure.html">U.S. Steps Up Pressure to Change Cuban Leadership, Reports Say</a><a class="tick-item" href="../stories/sisi-peace.html">Sisi Reaffirms Egypt&#x27;s Commitment to Peace With Israel</a><a class="tick-item" href="../stories/ethel-caterham.html">World&#x27;s Oldest Living Person Ethel Caterham Dies at 117</a><a class="tick-item" href="../stories/barrack-baghdad-erbil.html">US Envoy Tom Barrack to Join Baghdad-Erbil Dialogue</a><a class="tick-item" href="../stories/serbia-blast.html">Seven Killed in Serbia Explosives Plant Blast</a><a class="tick-item" href="../stories/jake-paul-bet.html">Jake Paul Bet $1 Million on &#x27;My Dentist&#x27; AJ — and Joshua Beat Fury</a><a class="tick-item" href="../stories/beirut-protests.html">Hezbollah Supporters Block Beirut Roads as Protests Enter 11th Day</a><a class="tick-item" href="../stories/milwaukee-mosque.html">Armed Man Stops Gunman in Milwaukee Mosque Attack</a><a class="tick-item" href="../stories/cuba-pressure.html">U.S. Steps Up Pressure to Change Cuban Leadership, Reports Say</a><a class="tick-item" href="../stories/sisi-peace.html">Sisi Reaffirms Egypt&#x27;s Commitment to Peace With Israel</a><a class="tick-item" href="../stories/ethel-caterham.html">World&#x27;s Oldest Living Person Ethel Caterham Dies at 117</a></div></div>
+  <div class="ticker-viewport"><div class="ticker-track" id="tickerTrack"><a class="tick-item" href="../stories/serbia-blast.html">Seven Killed in Serbia Explosives Plant Blast</a><a class="tick-item" href="../stories/barrack-baghdad-erbil.html">US Envoy Tom Barrack to Join Baghdad-Erbil Dialogue</a><a class="tick-item" href="../stories/uae-eisenkot.html">UAE Leaders Congratulate Israel&#x27;s New Prime Minister Eisenkot</a><a class="tick-item" href="../stories/milwaukee-mosque.html">Armed Man Stops Gunman in Milwaukee Mosque Attack</a><a class="tick-item" href="../stories/beirut-protests.html">Hezbollah Supporters Block Beirut Roads as Protests Enter 11th Day</a><a class="tick-item" href="../stories/cuba-pressure.html">U.S. Steps Up Pressure to Change Cuban Leadership, Reports Say</a><a class="tick-item" href="../stories/sisi-peace.html">Sisi Reaffirms Egypt&#x27;s Commitment to Peace With Israel</a><a class="tick-item" href="../stories/punch-flowers.html">Fans Mourn Punch With Flowers at Ichikawa Zoo</a><a class="tick-item" href="../stories/serbia-blast.html">Seven Killed in Serbia Explosives Plant Blast</a><a class="tick-item" href="../stories/barrack-baghdad-erbil.html">US Envoy Tom Barrack to Join Baghdad-Erbil Dialogue</a><a class="tick-item" href="../stories/uae-eisenkot.html">UAE Leaders Congratulate Israel&#x27;s New Prime Minister Eisenkot</a><a class="tick-item" href="../stories/milwaukee-mosque.html">Armed Man Stops Gunman in Milwaukee Mosque Attack</a><a class="tick-item" href="../stories/beirut-protests.html">Hezbollah Supporters Block Beirut Roads as Protests Enter 11th Day</a><a class="tick-item" href="../stories/cuba-pressure.html">U.S. Steps Up Pressure to Change Cuban Leadership, Reports Say</a><a class="tick-item" href="../stories/sisi-peace.html">Sisi Reaffirms Egypt&#x27;s Commitment to Peace With Israel</a><a class="tick-item" href="../stories/punch-flowers.html">Fans Mourn Punch With Flowers at Ichikawa Zoo</a></div></div>
   <button class="ticker-close" id="tickerClose" aria-label="Dismiss breaking news ticker">✕</button>
 </div>
 <main class="view on"><div class="article"><a class="back-btn" href="../index.html">← All stories</a><div><span class="pill">World</span></div><h1>Saida Mirziyoyeva Takes the Helm as UzLiDeP Becomes &#x27;Yangi Uzbekiston&#x27; and Thousands of Members March Through the First Snow</h1><p class="standfirst">Delegates at the party&#x27;s second congress renamed it &quot;New Uzbekistan,&quot; adopted a new program and charter, and unanimously elected the president&#x27;s daughter as chairwoman.</p><div class="byline"><span class="who">By Jay Altaf</span><span class="when">December 5, 2026</span><span class="when">2 min read</span><span class="when">Thynk Unlimited News</span></div><figure class="hero-img"><img src="../assets/stories/saida-mirziyoyeva-takes-helm-as-uzlidep-becomes-yangi-uzbekiston-party-and-thousands-march-through-first-snow.jpg" alt="Ink illustration: Saida Mirziyoyeva Takes the Helm as UzLiDeP Becomes &#x27;Yangi Uzbekiston&#x27; and Thousands of Members March Through the First Snow" /><figcaption>Illustration: Thynk Unlimited ink desk.</figcaption></figure><div class="body-copy"><p>TASHKENT — Uzbekistan&#x27;s Liberal Democratic Party, UzLiDeP, has been renamed Yangi Uzbekiston, or &quot;New Uzbekistan,&quot; and has elected Saida Mirziyoyeva as its chairwoman. The changes were approved at the party&#x27;s second congress in Tashkent on December 4, 2026, where delegates also adopted a new program, charter and symbols. Mirziyoyeva was elected unanimously after Prime Minister Abdulla Aripov, a member of the party&#x27;s political council, nominated her.</p><p>After the congress, thousands of party members marched to the Yangi Uzbekiston park in the capital. Mirziyoyeva, the daughter of President Shavkat Mirziyoyev and described in local reports as head of the Presidential Administration, wrote afterwards: &quot;I was touched by how united the voices around me sounded.&quot; The first snow of the season fell during the march, which she called a blessing, adding: &quot;Let us not stop in our efforts — this path leads us to the New Uzbekistan!&quot;</p><p>In her address to delegates, Mirziyoyeva outlined initiatives to make government more transparent, improve how the state works with society and improve conditions for entrepreneurs and investors. President Mirziyoyev&#x27;s message to the congress named priorities including human capital development, a bigger role for the mahalla, or neighbourhood community, public health, and cooperation with the Council of the Intelligentsia of Uzbekistan. Reports also say Gulruhsor Khatamova was elected the party&#x27;s general secretary.</p><p>The party was previously led by Aktam Khaitov, and UzLiDeP is the party that nominated Shavkat Mirziyoyev as its candidate in Uzbekistan&#x27;s presidential elections. The Tashkent park that shares the new party name covers about 257 acres (104 hectares) and opened on August 31, 2021, to mark 30 years of Uzbekistan&#x27;s independence.</p><p>Mirziyoyeva&#x27;s social media post gave no details on the march&#x27;s route, organisers or program, and reports reviewed did not say how many people took part beyond &quot;thousands.&quot;</p></div><div class="sources"><h3>Sources</h3><ul><li><a href="https://tafs.uz/en/2026/12/05/saida-mirziyoyeva-unanimously-elected-chairwoman-of-the-yangi-uzbekiston-party" target="_blank" rel="noopener">TAFS: Saida Mirziyoyeva unanimously elected chairwoman of the Yangi Uzbekiston party</a></li><li><a href="https://tafs.uz/en/2026/12/05/saida-mirziyoyeva-spoke-about-the-march-with-party-members-to-yangi-ozbekiston" target="_blank" rel="noopener">TAFS: Saida Mirziyoyeva spoke about the march with party members to Yangi Uzbekiston</a></li><li><a href="https://www.gazeta.uz/oz/2026/12/04/party-leader/" target="_blank" rel="noopener">Gazeta.uz: Saida Mirziyoyeva elected chair of the Yangi O‘zbekiston party</a></li><li><a href="https://en.wikipedia.org/wiki/Yangi_O%CA%BBzbekiston" target="_blank" rel="noopener">Wikipedia: Yangi Oʻzbekiston (park)</a></li></ul></div><div class="share-row"><span class="lbl">Share</span><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fthynkunlimitednews.com%2Fstories%2Fsaida-mirziyoyeva-takes-helm-as-uzlidep-becomes-yangi-uzbekiston-party-and-thousands-march-through-first-snow.html" target="_blank" rel="noopener">LinkedIn</a><a href="https://twitter.com/intent/tweet?text=Saida%20Mirziyoyeva%20Takes%20the%20Helm%20as%20UzLiDeP%20Becomes%20%27Yangi%20Uzbekiston%27%20and%20Thousands%20of%20Members%20March%20Through%20the%20First%20Snow%20%E2%80%94%20Thynk%20Unlimited%20News&amp;url=https%3A%2F%2Fthynkunlimitednews.com%2Fstories%2Fsaida-mirziyoyeva-takes-helm-as-uzlidep-becomes-yangi-uzbekiston-party-and-thousands-march-through-first-snow.html" target="_blank" rel="noopener">X</a><a href="https://wa.me/?text=Saida%20Mirziyoyeva%20Takes%20the%20Helm%20as%20UzLiDeP%20Becomes%20%27Yangi%20Uzbekiston%27%20and%20Thousands%20of%20Members%20March%20Through%20the%20First%20Snow%20%E2%80%94%20Thynk%20Unlimited%20News%0Ahttps%3A//thynkunlimitednews.com/stories/saida-mirziyoyeva-takes-helm-as-uzlidep-becomes-yangi-uzbekiston-party-and-thousands-march-through-first-snow.html" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:?subject=Saida%20Mirziyoyeva%20Takes%20the%20Helm%20as%20UzLiDeP%20Becomes%20%27Yangi%20Uzbekiston%27%20and%20Thousands%20of%20Members%20March%20Through%20the%20First%20Snow&amp;body=Saida%20Mirziyoyeva%20Takes%20the%20Helm%20as%20UzLiDeP%20Becomes%20%27Yangi%20Uzbekiston%27%20and%20Thousands%20of%20Members%20March%20Through%20the%20First%20Snow%20%E2%80%94%20Thynk%20Unlimited%20News%0Ahttps%3A//thynkunlimitednews.com/stories/saida-mirziyoyeva-takes-helm-as-uzlidep-becomes-yangi-uzbekiston-party-and-thousands-march-through-first-snow.html">Email</a><button id="copyLink" data-copy="Saida Mirziyoyeva Takes the Helm as UzLiDeP Becomes &#x27;Yangi Uzbekiston&#x27; and Thousands of Members March Through the First Snow — Thynk Unlimited News
@@ -483,5 +503,44 @@ document.querySelectorAll('.faq-q').forEach(function(q){
     var item=q.parentElement,open=item.classList.toggle('open');
     q.setAttribute('aria-expanded',open);});});
 </script>
+
+
+<!--ticker-cinematic-js-start--><script>
+(function(){
+  var ticker=document.getElementById('ticker'),track=document.getElementById('tickerTrack');
+  if(!ticker||!track)return;
+  var items=[].slice.call(track.querySelectorAll('.tick-item'));
+  if(!items.length)return;
+  var half=items.length/2,pool=items;
+  if(items.length%2===0&&items.slice(0,half).every(function(a,i){
+    return a.getAttribute('href')===items[i+half].getAttribute('href')&&a.textContent===items[i+half].textContent;})){
+    pool=items.slice(0,half);
+  }
+  track.innerHTML='';pool.forEach(function(a){track.appendChild(a.cloneNode(true));});
+  pool=[].slice.call(track.querySelectorAll('.tick-item'));
+  ticker.classList.add('cine-mode');
+  var idx=0,timer=null,paused=false;
+  function show(i){
+    pool.forEach(function(a){a.classList.remove('cine-current','cine-leaving');});
+    idx=((i%pool.length)+pool.length)%pool.length;
+    pool[idx].classList.add('cine-current');
+    ticker.classList.remove('cine-in');void ticker.offsetWidth;ticker.classList.add('cine-in');
+    setTimeout(function(){ticker.classList.remove('cine-in');},1200);
+  }
+  function schedule(){
+    clearTimeout(timer);
+    if(paused||pool.length<2)return;
+    timer=setTimeout(function(){
+      pool[idx].classList.remove('cine-current');pool[idx].classList.add('cine-leaving');
+      timer=setTimeout(function(){show(idx+1);schedule();},450);
+    },4550);
+  }
+  ticker.addEventListener('mouseenter',function(){paused=true;clearTimeout(timer);});
+  ticker.addEventListener('mouseleave',function(){paused=false;show(idx);schedule();});
+  ticker.addEventListener('focusin',function(){paused=true;clearTimeout(timer);});
+  ticker.addEventListener('focusout',function(){paused=false;schedule();});
+  show(Math.floor(Date.now()/3600000)%pool.length);schedule();
+})();
+</script><!--ticker-cinematic-js-end-->
 </body>
 </html>

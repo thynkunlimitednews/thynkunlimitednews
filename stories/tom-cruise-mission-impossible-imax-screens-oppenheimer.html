@@ -343,6 +343,26 @@ a.card,a.lead,a.cat-lead{display:block}
 .promo-related a:hover{text-decoration:underline}
 .ink-grid a{display:block}
 .view{display:block}
+
+
+/*ticker-cinematic-start*/
+.ticker{position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(217,4,41,.55),0 6px 22px rgba(0,0,0,.22)}
+.ticker::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.20) 50%,transparent 65%);transform:translateX(-120%);opacity:0;z-index:3}
+.ticker.cine-in::after{animation:cineSweep 1.1s ease both}
+@keyframes cineSweep{0%{transform:translateX(-120%);opacity:0}25%{opacity:1}100%{transform:translateX(120%);opacity:0}}
+.ticker-label{box-shadow:0 0 18px rgba(217,4,41,.75)}
+.ticker-label .dot{box-shadow:0 0 10px #fff,0 0 18px rgba(255,77,109,.9)}
+.ticker-viewport{-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.ticker.cine-mode .ticker-track{animation:none;width:100%;min-width:0}
+.ticker.cine-mode .tick-item{display:none;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.ticker.cine-mode .tick-item.cine-current{display:flex;animation:cineItem .85s cubic-bezier(.16,1,.3,1) both}
+.ticker.cine-mode .tick-item.cine-leaving{display:flex;animation:cineLeave .45s ease both}
+@keyframes cineItem{0%{opacity:0;transform:translateX(46px) translateY(10px) scale(.97);filter:blur(6px) brightness(1.8);text-shadow:0 0 18px rgba(245,197,24,.95),0 0 34px rgba(217,4,41,.85)}55%{opacity:1;filter:blur(0) brightness(1.15);text-shadow:0 0 14px rgba(245,197,24,.65)}100%{opacity:1;transform:translateX(0) translateY(0) scale(1);filter:none;text-shadow:none}}
+@keyframes cineLeave{0%{opacity:1;transform:translateX(0);filter:none}100%{opacity:0;transform:translateX(-46px) translateY(-8px) scale(.98);filter:blur(6px) brightness(1.6);text-shadow:0 0 16px rgba(217,4,41,.8)}}
+.ticker-track .tick-item{transition:text-shadow .3s ease}
+.ticker-track .tick-item:hover{text-shadow:0 0 12px rgba(245,197,24,.85)}
+@media(prefers-reduced-motion:reduce){.ticker.cine-mode .tick-item.cine-current,.ticker.cine-mode .tick-item.cine-leaving,.ticker.cine-in::after{animation:none}}
+/*ticker-cinematic-end*/
 </style>
 <meta name="google-adsense-account" content="ca-pub-8499064176902152">
 <!-- Google tag (gtag.js) -->
@@ -379,7 +399,7 @@ a.card,a.lead,a.cat-lead{display:block}
 </header>
 <div class="ticker" id="ticker">
   <div class="ticker-label"><span class="dot"></span>BREAKING</div>
-  <div class="ticker-viewport"><div class="ticker-track" id="tickerTrack"><a class="tick-item" href="../stories/barrack-baghdad-erbil.html">US Envoy Tom Barrack to Join Baghdad-Erbil Dialogue</a><a class="tick-item" href="../stories/serbia-blast.html">Seven Killed in Serbia Explosives Plant Blast</a><a class="tick-item" href="../stories/jake-paul-bet.html">Jake Paul Bet $1 Million on &#x27;My Dentist&#x27; AJ — and Joshua Beat Fury</a><a class="tick-item" href="../stories/beirut-protests.html">Hezbollah Supporters Block Beirut Roads as Protests Enter 11th Day</a><a class="tick-item" href="../stories/milwaukee-mosque.html">Armed Man Stops Gunman in Milwaukee Mosque Attack</a><a class="tick-item" href="../stories/cuba-pressure.html">U.S. Steps Up Pressure to Change Cuban Leadership, Reports Say</a><a class="tick-item" href="../stories/sisi-peace.html">Sisi Reaffirms Egypt&#x27;s Commitment to Peace With Israel</a><a class="tick-item" href="../stories/ethel-caterham.html">World&#x27;s Oldest Living Person Ethel Caterham Dies at 117</a><a class="tick-item" href="../stories/barrack-baghdad-erbil.html">US Envoy Tom Barrack to Join Baghdad-Erbil Dialogue</a><a class="tick-item" href="../stories/serbia-blast.html">Seven Killed in Serbia Explosives Plant Blast</a><a class="tick-item" href="../stories/jake-paul-bet.html">Jake Paul Bet $1 Million on &#x27;My Dentist&#x27; AJ — and Joshua Beat Fury</a><a class="tick-item" href="../stories/beirut-protests.html">Hezbollah Supporters Block Beirut Roads as Protests Enter 11th Day</a><a class="tick-item" href="../stories/milwaukee-mosque.html">Armed Man Stops Gunman in Milwaukee Mosque Attack</a><a class="tick-item" href="../stories/cuba-pressure.html">U.S. Steps Up Pressure to Change Cuban Leadership, Reports Say</a><a class="tick-item" href="../stories/sisi-peace.html">Sisi Reaffirms Egypt&#x27;s Commitment to Peace With Israel</a><a class="tick-item" href="../stories/ethel-caterham.html">World&#x27;s Oldest Living Person Ethel Caterham Dies at 117</a></div></div>
+  <div class="ticker-viewport"><div class="ticker-track" id="tickerTrack"><a class="tick-item" href="../stories/serbia-blast.html">Seven Killed in Serbia Explosives Plant Blast</a><a class="tick-item" href="../stories/barrack-baghdad-erbil.html">US Envoy Tom Barrack to Join Baghdad-Erbil Dialogue</a><a class="tick-item" href="../stories/uae-eisenkot.html">UAE Leaders Congratulate Israel&#x27;s New Prime Minister Eisenkot</a><a class="tick-item" href="../stories/milwaukee-mosque.html">Armed Man Stops Gunman in Milwaukee Mosque Attack</a><a class="tick-item" href="../stories/beirut-protests.html">Hezbollah Supporters Block Beirut Roads as Protests Enter 11th Day</a><a class="tick-item" href="../stories/cuba-pressure.html">U.S. Steps Up Pressure to Change Cuban Leadership, Reports Say</a><a class="tick-item" href="../stories/sisi-peace.html">Sisi Reaffirms Egypt&#x27;s Commitment to Peace With Israel</a><a class="tick-item" href="../stories/punch-flowers.html">Fans Mourn Punch With Flowers at Ichikawa Zoo</a><a class="tick-item" href="../stories/serbia-blast.html">Seven Killed in Serbia Explosives Plant Blast</a><a class="tick-item" href="../stories/barrack-baghdad-erbil.html">US Envoy Tom Barrack to Join Baghdad-Erbil Dialogue</a><a class="tick-item" href="../stories/uae-eisenkot.html">UAE Leaders Congratulate Israel&#x27;s New Prime Minister Eisenkot</a><a class="tick-item" href="../stories/milwaukee-mosque.html">Armed Man Stops Gunman in Milwaukee Mosque Attack</a><a class="tick-item" href="../stories/beirut-protests.html">Hezbollah Supporters Block Beirut Roads as Protests Enter 11th Day</a><a class="tick-item" href="../stories/cuba-pressure.html">U.S. Steps Up Pressure to Change Cuban Leadership, Reports Say</a><a class="tick-item" href="../stories/sisi-peace.html">Sisi Reaffirms Egypt&#x27;s Commitment to Peace With Israel</a><a class="tick-item" href="../stories/punch-flowers.html">Fans Mourn Punch With Flowers at Ichikawa Zoo</a></div></div>
   <button class="ticker-close" id="tickerClose" aria-label="Dismiss breaking news ticker">✕</button>
 </div>
 <main class="view on"><div class="article"><a class="back-btn" href="../index.html">← All stories</a><div><span class="pill">Entertainment</span><span class="pill archive">From the archive</span></div><h1>Tom Cruise reportedly lobbied to keep &#x27;Mission: Impossible&#x27; in IMAX as &#x27;Oppenheimer&#x27; takes over</h1><p class="standfirst">Christopher Nolan&#x27;s film will replace Mission: Impossible - Dead Reckoning Part One on IMAX screens after one week, a squeeze that Tom Cruise reportedly tried to prevent.</p><div class="byline"><span class="who">By Jay Altaf</span><span class="when">Originally published July 17, 2023</span><span class="when">3 min read</span><span class="when">Thynk Unlimited News</span></div><figure class="hero-img"><img src="../assets/stories/tom-cruise-mission-impossible-imax-screens-oppenheimer.jpg" alt="Ink illustration: Tom Cruise reportedly lobbied to keep &#x27;Mission: Impossible&#x27; in IMAX as &#x27;Oppenheimer&#x27; takes over" /><figcaption>Illustration: Thynk Unlimited ink desk.</figcaption></figure><div class="body-copy"><p>A fight over premium screens has become one of the quieter dramas of Hollywood&#x27;s summer. Tom Cruise&#x27;s Mission: Impossible - Dead Reckoning Part One, which opened on July 12, 2023, is losing its IMAX screens after one week to Christopher Nolan&#x27;s Oppenheimer, which opens July 21, the same day as Barbie.</p><p>According to /Film, Universal arranged a three-week IMAX run for Oppenheimer, meaning Dead Reckoning has to give up those screens quickly, and Cruise reportedly made calls to try to keep his film in IMAX longer but nothing could be done; Cruise has not publicly confirmed the efforts, and the report relies on unnamed accounts.</p><p>A correction to earlier coverage, including our own original post: the film at the center of this IMAX dispute is Mission: Impossible - Dead Reckoning Part One, not Top Gun: Maverick, which came out in May 2022 and was the top film of last summer, so it is not competing with Oppenheimer.</p><p>IMAX CEO Rich Gelfond said he felt sad the company cannot accommodate every film, called Mission: Impossible a big movie and said he hoped IMAX could bring it back after Oppenheimer&#x27;s run, while Cruise has publicly backed the whole summer slate, tweeting encouragement on June 28 to see Indiana Jones and the Dial of Destiny, Barbie and Oppenheimer and saying he loves a double feature. On screen, Dead Reckoning has done well but not spectacularly: Fortune reported an opening of about $80 million over five days in North America, a franchise best but shy of expectations, with $155 million overseas for a $235 million worldwide start, a 96% fresh rating on Rotten Tomatoes and an &quot;A&quot; CinemaScore, stunts and chase scenes drawing the most praise, against a production cost of roughly $290 million not counting marketing; Fortune also reported both studios argued publicly that a rising tide lifts all blockbusters and Cruise and director Christopher McQuarrie bought opening-weekend tickets to Barbie and Oppenheimer.</p><p>Thynk Unlimited&#x27;s take: the story shows how much IMAX screens now matter to a blockbuster&#x27;s fortunes, and how little room there is when two major releases want the same format. If Cruise did call to protect his film&#x27;s run, it is the kind of fight any big-budget star would be expected to make, even as he cheers for the rest of the summer slate in public.</p></div><div class="sources"><h3>Sources</h3><ul><li><a href="https://jagxastmedia.blogspot.com/2023/06/tom-cruise-pissed-at-oppenheimer-opener.html" target="_blank" rel="noopener">Jay Altaf, Thynk Unlimited News (JagxastMedia): Tom Cruise Pissed at Oppenheimer Opener</a></li><li><a href="https://slashfilm.com/1327048/tom-cruise-wants-everyone-to-go-to-the-movies-this-summer" target="_blank" rel="noopener">/Film: Tom Cruise Wants Everyone To Go To The Movies This Summer</a></li><li><a href="https://fortune.com/2023/07/16/mission-impossible-tom-cruise-dominate-box-office-but-come-in-shy-of-industry-expectations/" target="_blank" rel="noopener">Fortune: Mission: Impossible and Tom Cruise dominate the box office but come in shy of industry expectations</a></li></ul></div><div class="share-row"><span class="lbl">Share</span><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fthynkunlimitednews.com%2Fstories%2Ftom-cruise-mission-impossible-imax-screens-oppenheimer.html" target="_blank" rel="noopener">LinkedIn</a><a href="https://twitter.com/intent/tweet?text=Tom%20Cruise%20reportedly%20lobbied%20to%20keep%20%27Mission%3A%20Impossible%27%20in%20IMAX%20as%20%27Oppenheimer%27%20takes%20over%20%E2%80%94%20Thynk%20Unlimited%20News&amp;url=https%3A%2F%2Fthynkunlimitednews.com%2Fstories%2Ftom-cruise-mission-impossible-imax-screens-oppenheimer.html" target="_blank" rel="noopener">X</a><a href="https://wa.me/?text=Tom%20Cruise%20reportedly%20lobbied%20to%20keep%20%27Mission%3A%20Impossible%27%20in%20IMAX%20as%20%27Oppenheimer%27%20takes%20over%20%E2%80%94%20Thynk%20Unlimited%20News%0Ahttps%3A//thynkunlimitednews.com/stories/tom-cruise-mission-impossible-imax-screens-oppenheimer.html" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:?subject=Tom%20Cruise%20reportedly%20lobbied%20to%20keep%20%27Mission%3A%20Impossible%27%20in%20IMAX%20as%20%27Oppenheimer%27%20takes%20over&amp;body=Tom%20Cruise%20reportedly%20lobbied%20to%20keep%20%27Mission%3A%20Impossible%27%20in%20IMAX%20as%20%27Oppenheimer%27%20takes%20over%20%E2%80%94%20Thynk%20Unlimited%20News%0Ahttps%3A//thynkunlimitednews.com/stories/tom-cruise-mission-impossible-imax-screens-oppenheimer.html">Email</a><button id="copyLink" data-copy="Tom Cruise reportedly lobbied to keep &#x27;Mission: Impossible&#x27; in IMAX as &#x27;Oppenheimer&#x27; takes over — Thynk Unlimited News
@@ -483,5 +503,44 @@ document.querySelectorAll('.faq-q').forEach(function(q){
     var item=q.parentElement,open=item.classList.toggle('open');
     q.setAttribute('aria-expanded',open);});});
 </script>
+
+
+<!--ticker-cinematic-js-start--><script>
+(function(){
+  var ticker=document.getElementById('ticker'),track=document.getElementById('tickerTrack');
+  if(!ticker||!track)return;
+  var items=[].slice.call(track.querySelectorAll('.tick-item'));
+  if(!items.length)return;
+  var half=items.length/2,pool=items;
+  if(items.length%2===0&&items.slice(0,half).every(function(a,i){
+    return a.getAttribute('href')===items[i+half].getAttribute('href')&&a.textContent===items[i+half].textContent;})){
+    pool=items.slice(0,half);
+  }
+  track.innerHTML='';pool.forEach(function(a){track.appendChild(a.cloneNode(true));});
+  pool=[].slice.call(track.querySelectorAll('.tick-item'));
+  ticker.classList.add('cine-mode');
+  var idx=0,timer=null,paused=false;
+  function show(i){
+    pool.forEach(function(a){a.classList.remove('cine-current','cine-leaving');});
+    idx=((i%pool.length)+pool.length)%pool.length;
+    pool[idx].classList.add('cine-current');
+    ticker.classList.remove('cine-in');void ticker.offsetWidth;ticker.classList.add('cine-in');
+    setTimeout(function(){ticker.classList.remove('cine-in');},1200);
+  }
+  function schedule(){
+    clearTimeout(timer);
+    if(paused||pool.length<2)return;
+    timer=setTimeout(function(){
+      pool[idx].classList.remove('cine-current');pool[idx].classList.add('cine-leaving');
+      timer=setTimeout(function(){show(idx+1);schedule();},450);
+    },4550);
+  }
+  ticker.addEventListener('mouseenter',function(){paused=true;clearTimeout(timer);});
+  ticker.addEventListener('mouseleave',function(){paused=false;show(idx);schedule();});
+  ticker.addEventListener('focusin',function(){paused=true;clearTimeout(timer);});
+  ticker.addEventListener('focusout',function(){paused=false;schedule();});
+  show(Math.floor(Date.now()/3600000)%pool.length);schedule();
+})();
+</script><!--ticker-cinematic-js-end-->
 </body>
 </html>
