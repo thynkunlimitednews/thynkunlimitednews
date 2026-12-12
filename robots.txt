@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://thynkunlimitednews.github.io/thynkunlimitednews/sitemap.xml
+Sitemap: https://thynkunlimitednews.com/sitemap.xml
