@@ -516,7 +516,39 @@ document.querySelectorAll('.faq-q').forEach(function(q){
 </script>
 
 
-<!--ticker-cinematic-js-start--><script>
+<!--thynk-click-glow-start--><style id="thynk-click-glow-css">
+a,a:hover,a:focus,a:active,.lead:hover h3,.card:hover h4,.cat-lead:hover h3{text-decoration:none!important}
+a.thynk-click-glow,a.thynk-click-glow *{color:#d90429!important;text-shadow:0 0 6px rgba(217,4,41,.85),0 0 16px rgba(217,4,41,.65),0 0 30px rgba(217,4,41,.45)!important}
+a{transition:color .12s ease-out,text-shadow .12s ease-out,box-shadow .12s ease-out}
+a.thynk-click-glow{box-shadow:0 0 0 2px rgba(217,4,41,.55),0 0 18px rgba(217,4,41,.75),0 0 34px rgba(217,4,41,.45)!important;border-radius:4px;transition:box-shadow .12s ease-out,color .12s ease-out,text-shadow .12s ease-out}
+@media (prefers-reduced-motion:reduce){a,a.thynk-click-glow{transition:none}}
+</style><script id="thynk-click-glow-js">
+(function(){
+  var navigating=false;
+  function glow(a){clearTimeout(a._thynkGlowTimer);a.classList.add('thynk-click-glow');a._thynkGlowTimer=setTimeout(function(){a.classList.remove('thynk-click-glow');},450);}
+  document.addEventListener('pointerdown',function(e){
+    if(e.button!==0)return;
+    var a=e.target.closest?e.target.closest('a[href]'):null;
+    if(a)glow(a);
+  },true);
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    glow(a);
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    if(a.target&&a.target!=='_self')return;
+    if(a.hasAttribute('download'))return;
+    var href=a.getAttribute('href')||'';
+    if(!href||href.charAt(0)==='#'||/^(javascript:|mailto:|tel:|sms:)/i.test(href))return;
+    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    if(navigating){e.preventDefault();return;}
+    navigating=true;
+    e.preventDefault();
+    var url=a.href;
+    setTimeout(function(){window.location.href=url;},120);
+  },true);
+})();
+</script><!--thynk-click-glow-end--><!--ticker-cinematic-js-start--><script>
 (function(){
   var ticker=document.getElementById('ticker'),track=document.getElementById('tickerTrack');
   if(!ticker||!track)return;
@@ -553,31 +585,5 @@ document.querySelectorAll('.faq-q').forEach(function(q){
   show(Math.floor(Date.now()/3600000)%pool.length);schedule();
 })();
 </script><!--ticker-cinematic-js-end-->
-<!--thynk-click-glow-start--><style id="thynk-click-glow-css">
-a,a:hover,a:focus,a:active,.lead:hover h3,.card:hover h4,.cat-lead:hover h3{text-decoration:none!important}
-a.thynk-click-glow,a.thynk-click-glow *{color:#d90429!important;text-shadow:0 0 6px rgba(217,4,41,.85),0 0 16px rgba(217,4,41,.65),0 0 30px rgba(217,4,41,.45)!important}
-a.thynk-click-glow{box-shadow:0 0 0 2px rgba(217,4,41,.55),0 0 18px rgba(217,4,41,.75),0 0 34px rgba(217,4,41,.45)!important;border-radius:4px;transition:box-shadow .18s ease,color .18s ease}
-@media (prefers-reduced-motion:reduce){a.thynk-click-glow{transition:none}}
-</style><script id="thynk-click-glow-js">
-(function(){
-  var navigating=false;
-  document.addEventListener('click',function(e){
-    var a=e.target.closest?e.target.closest('a[href]'):null;
-    if(!a)return;
-    a.classList.add('thynk-click-glow');
-    setTimeout(function(){a.classList.remove('thynk-click-glow');},600);
-    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-    if(a.target&&a.target!=='_self')return;
-    if(a.hasAttribute('download'))return;
-    var href=a.getAttribute('href')||'';
-    if(!href||href.charAt(0)==='#'||/^(javascript:|mailto:|tel:|sms:)/i.test(href))return;
-    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    if(navigating){e.preventDefault();return;}
-    navigating=true;
-    e.preventDefault();
-    var url=a.href;
-    setTimeout(function(){window.location.href=url;},180);
-  },true);
-})();
-</script><!--thynk-click-glow-end--></body>
+</body>
 </html>
