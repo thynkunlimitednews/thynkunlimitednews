@@ -259,9 +259,9 @@ section.block{margin-top:44px}
 .drawer nav{margin-top:26px}
 .drawer nav button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;
   font-size:clamp(26px,6vw,38px);font-weight:800;text-transform:uppercase;letter-spacing:-.01em;
-  padding:13px 0;border-bottom:1px solid var(--line);min-height:60px}
-.drawer nav button:hover{color:var(--red)}
-.drawer nav button span{color:var(--red);font-size:20px}
+  padding:13px 14px;margin:0 -14px;width:calc(100% + 28px);border-bottom:1px solid var(--line);min-height:60px}
+.drawer nav button:hover,.drawer nav button:active,.drawer nav button.active{color:var(--red);background:#fdecef}
+.drawer nav button:focus-visible,.drawer nav a:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
 .drawer nav button{border-bottom-color:#e3e3e3}
 .drawer .secondary{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 26px}
 .drawer .secondary button{font-size:15px;font-weight:700;padding:10px 0}
@@ -334,10 +334,11 @@ h1,h2,h3,h4,.sec-head h2,.slide h2,.lead h3,.card h4,.cat-lead h3,.promo h2,.dra
 a.card,a.lead,a.cat-lead{display:block}
 .cat-nav a{font-family:var(--ny);font-size:19px;font-weight:700;letter-spacing:.02em;padding:12px 10px;border-bottom:3px solid transparent;min-height:44px;display:inline-flex;align-items:center}
 .cat-nav a:hover{color:var(--red)} .cat-nav a.active{border-bottom-color:#111}
-.drawer nav a{display:flex;justify-content:space-between;align-items:center;width:100%;font-family:var(--ny);font-size:clamp(34px,7vw,48px);font-weight:800;text-transform:uppercase;letter-spacing:.005em;padding:13px 0;border-bottom:1px solid #e3e3e3;min-height:60px}
-.drawer nav a:hover{color:var(--red)} .drawer nav a span{color:var(--red);font-size:20px}
+.drawer nav a{display:flex;justify-content:space-between;align-items:center;width:100%;font-family:var(--ny);font-size:clamp(34px,7vw,48px);font-weight:800;text-transform:uppercase;letter-spacing:.005em;padding:13px 14px;margin:0 -14px;width:calc(100% + 28px);border-bottom:1px solid #e3e3e3;min-height:60px}
+.drawer nav a:hover,.drawer nav a:active,.drawer nav a.active,.drawer nav a[aria-current="page"]{color:var(--red);background:#fdecef}
 .drawer .secondary a{font-size:15px;font-weight:700;padding:10px 0}
-.drawer .secondary a:hover{color:var(--red)}
+.drawer .secondary a{padding:10px 10px;margin:0 -10px}
+.drawer .secondary a:hover,.drawer .secondary a:active,.drawer .secondary a.active{color:var(--red);background:#fdecef}
 .promo-related a{display:block;text-align:left;color:#fff;font-size:16.5px;font-weight:600;line-height:1.4;padding:12px 0;border-bottom:1px solid #333}
 .promo-related a:hover{text-decoration:underline}
 .ink-grid a{display:block}
@@ -415,7 +416,7 @@ https://thynkunlimitednews.com/stories/chase-technical-issue-triggers-banking-de
       </span>
       <button class="drawer-close" id="drawerClose" aria-label="Close menu">✕</button>
     </div>
-    <nav><a href="../categories/north-america.html">North America <span>→</span></a><a href="../categories/world.html">World <span>→</span></a><a href="../categories/politics.html">Politics <span>→</span></a><a href="../categories/business.html">Business <span>→</span></a><a href="../categories/entertainment.html">Entertainment <span>→</span></a><a href="../categories/tech.html">Tech <span>→</span></a><a href="../categories/sports.html">Sports <span>→</span></a><a href="../categories/opinion.html">Opinion <span>→</span></a><a href="../categories/weird-wire.html">Weird Wire <span>→</span></a></nav>
+    <nav><a href="../categories/north-america.html">North America</a><a href="../categories/world.html">World</a><a href="../categories/politics.html">Politics</a><a href="../categories/business.html">Business</a><a href="../categories/entertainment.html">Entertainment</a><a href="../categories/tech.html">Tech</a><a href="../categories/sports.html">Sports</a><a href="../categories/opinion.html">Opinion</a><a href="../categories/weird-wire.html">Weird Wire</a></nav>
     <div class="secondary">
       <a href="../about.html">About</a>
       <a href="../contact.html">Contact</a>
@@ -440,6 +441,24 @@ var drawer=document.getElementById('drawer');
 document.getElementById('burgerBtn').addEventListener('click',function(){drawer.classList.add('on');document.body.classList.add('locked');});
 document.getElementById('drawerClose').addEventListener('click',function(){drawer.classList.remove('on');document.body.classList.remove('locked');});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){drawer.classList.remove('on');document.body.classList.remove('locked');}});
+/* drawer: highlight current / tapped section in red (no arrows) */
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.drawer nav a, .drawer .secondary a'));
+  function mark(el){ links.forEach(function(a){a.classList.remove('active');a.removeAttribute('aria-current');});
+    if(el){ el.classList.add('active'); el.setAttribute('aria-current','page'); } }
+  links.forEach(function(a){ a.addEventListener('click',function(){ mark(a); }); });
+  var path=window.location.pathname, cur=null;
+  var cat=/\/categories\/([a-z-]+)\.html$/.exec(path);
+  if(cat){ cur=links.filter(function(a){return (a.getAttribute('href')||'').indexOf('categories/'+cat[1]+'.html')>-1;})[0]; }
+  if(!cur && /\/stories\//.test(path)){
+    var pill=document.querySelector('.pill');
+    if(pill){ var name=pill.textContent.trim();
+      cur=links.filter(function(a){return a.textContent.trim()===name;})[0]; }
+  }
+  if(!cur){ var page=/(about|contact|privacy)\.html$/.exec(path);
+    if(page){ cur=links.filter(function(a){return (a.getAttribute('href')||'').indexOf(page[1]+'.html')>-1 && !(a.getAttribute('href')||'').split('#')[1];})[0]; } }
+  if(cur) mark(cur);
+})();
 var tc=document.getElementById('tickerClose');
 if(tc)tc.addEventListener('click',function(){document.getElementById('ticker').style.display='none';});
 function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');
