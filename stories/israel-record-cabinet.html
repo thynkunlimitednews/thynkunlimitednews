@@ -343,6 +343,26 @@ a.card,a.lead,a.cat-lead{display:block}
 .promo-related a:hover{text-decoration:underline}
 .ink-grid a{display:block}
 .view{display:block}
+
+
+/*ticker-cinematic-start*/
+.ticker{position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(217,4,41,.55),0 6px 22px rgba(0,0,0,.22)}
+.ticker::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.20) 50%,transparent 65%);transform:translateX(-120%);opacity:0;z-index:3}
+.ticker.cine-in::after{animation:cineSweep 1.1s ease both}
+@keyframes cineSweep{0%{transform:translateX(-120%);opacity:0}25%{opacity:1}100%{transform:translateX(120%);opacity:0}}
+.ticker-label{box-shadow:0 0 18px rgba(217,4,41,.75)}
+.ticker-label .dot{box-shadow:0 0 10px #fff,0 0 18px rgba(255,77,109,.9)}
+.ticker-viewport{-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.ticker.cine-mode .ticker-track{animation:none;width:100%;min-width:0}
+.ticker.cine-mode .tick-item{display:none;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.ticker.cine-mode .tick-item.cine-current{display:flex;animation:cineItem .85s cubic-bezier(.16,1,.3,1) both}
+.ticker.cine-mode .tick-item.cine-leaving{display:flex;animation:cineLeave .45s ease both}
+@keyframes cineItem{0%{opacity:0;transform:translateX(46px) translateY(10px) scale(.97);filter:blur(6px) brightness(1.8);text-shadow:0 0 18px rgba(245,197,24,.95),0 0 34px rgba(217,4,41,.85)}55%{opacity:1;filter:blur(0) brightness(1.15);text-shadow:0 0 14px rgba(245,197,24,.65)}100%{opacity:1;transform:translateX(0) translateY(0) scale(1);filter:none;text-shadow:none}}
+@keyframes cineLeave{0%{opacity:1;transform:translateX(0);filter:none}100%{opacity:0;transform:translateX(-46px) translateY(-8px) scale(.98);filter:blur(6px) brightness(1.6);text-shadow:0 0 16px rgba(217,4,41,.8)}}
+.ticker-track .tick-item{transition:text-shadow .3s ease}
+.ticker-track .tick-item:hover{text-shadow:0 0 12px rgba(245,197,24,.85)}
+@media(prefers-reduced-motion:reduce){.ticker.cine-mode .tick-item.cine-current,.ticker.cine-mode .tick-item.cine-leaving,.ticker.cine-in::after{animation:none}}
+/*ticker-cinematic-end*/
 </style>
 <meta name="google-adsense-account" content="ca-pub-8499064176902152">
 <!-- Google tag (gtag.js) -->
@@ -379,7 +399,7 @@ a.card,a.lead,a.cat-lead{display:block}
 </header>
 <div class="ticker" id="ticker">
   <div class="ticker-label"><span class="dot"></span>BREAKING</div>
-  <div class="ticker-viewport"><div class="ticker-track" id="tickerTrack"><a class="tick-item" href="../stories/uae-eisenkot.html">UAE Leaders Congratulate Israel&#x27;s New Prime Minister Eisenkot</a><a class="tick-item" href="../stories/punch-flowers.html">Fans Mourn Punch With Flowers at Ichikawa Zoo</a><a class="tick-item" href="../stories/barrack-baghdad-erbil.html">US Envoy Tom Barrack to Join Baghdad-Erbil Dialogue</a><a class="tick-item" href="../stories/cuba-pressure.html">U.S. Steps Up Pressure to Change Cuban Leadership, Reports Say</a><a class="tick-item" href="../stories/sisi-peace.html">Sisi Reaffirms Egypt&#x27;s Commitment to Peace With Israel</a><a class="tick-item" href="../stories/serbia-blast.html">Seven Killed in Serbia Explosives Plant Blast</a><a class="tick-item" href="../stories/milwaukee-mosque.html">Armed Man Stops Gunman in Milwaukee Mosque Attack</a><a class="tick-item" href="../stories/jake-paul-bet.html">Jake Paul Bet $1 Million on &#x27;My Dentist&#x27; AJ — and Joshua Beat Fury</a><a class="tick-item" href="../stories/uae-eisenkot.html">UAE Leaders Congratulate Israel&#x27;s New Prime Minister Eisenkot</a><a class="tick-item" href="../stories/punch-flowers.html">Fans Mourn Punch With Flowers at Ichikawa Zoo</a><a class="tick-item" href="../stories/barrack-baghdad-erbil.html">US Envoy Tom Barrack to Join Baghdad-Erbil Dialogue</a><a class="tick-item" href="../stories/cuba-pressure.html">U.S. Steps Up Pressure to Change Cuban Leadership, Reports Say</a><a class="tick-item" href="../stories/sisi-peace.html">Sisi Reaffirms Egypt&#x27;s Commitment to Peace With Israel</a><a class="tick-item" href="../stories/serbia-blast.html">Seven Killed in Serbia Explosives Plant Blast</a><a class="tick-item" href="../stories/milwaukee-mosque.html">Armed Man Stops Gunman in Milwaukee Mosque Attack</a><a class="tick-item" href="../stories/jake-paul-bet.html">Jake Paul Bet $1 Million on &#x27;My Dentist&#x27; AJ — and Joshua Beat Fury</a></div></div>
+  <div class="ticker-viewport"><div class="ticker-track" id="tickerTrack"><a class="tick-item" href="../stories/serbia-blast.html">Seven Killed in Serbia Explosives Plant Blast</a><a class="tick-item" href="../stories/barrack-baghdad-erbil.html">US Envoy Tom Barrack to Join Baghdad-Erbil Dialogue</a><a class="tick-item" href="../stories/uae-eisenkot.html">UAE Leaders Congratulate Israel&#x27;s New Prime Minister Eisenkot</a><a class="tick-item" href="../stories/milwaukee-mosque.html">Armed Man Stops Gunman in Milwaukee Mosque Attack</a><a class="tick-item" href="../stories/beirut-protests.html">Hezbollah Supporters Block Beirut Roads as Protests Enter 11th Day</a><a class="tick-item" href="../stories/cuba-pressure.html">U.S. Steps Up Pressure to Change Cuban Leadership, Reports Say</a><a class="tick-item" href="../stories/sisi-peace.html">Sisi Reaffirms Egypt&#x27;s Commitment to Peace With Israel</a><a class="tick-item" href="../stories/punch-flowers.html">Fans Mourn Punch With Flowers at Ichikawa Zoo</a><a class="tick-item" href="../stories/serbia-blast.html">Seven Killed in Serbia Explosives Plant Blast</a><a class="tick-item" href="../stories/barrack-baghdad-erbil.html">US Envoy Tom Barrack to Join Baghdad-Erbil Dialogue</a><a class="tick-item" href="../stories/uae-eisenkot.html">UAE Leaders Congratulate Israel&#x27;s New Prime Minister Eisenkot</a><a class="tick-item" href="../stories/milwaukee-mosque.html">Armed Man Stops Gunman in Milwaukee Mosque Attack</a><a class="tick-item" href="../stories/beirut-protests.html">Hezbollah Supporters Block Beirut Roads as Protests Enter 11th Day</a><a class="tick-item" href="../stories/cuba-pressure.html">U.S. Steps Up Pressure to Change Cuban Leadership, Reports Say</a><a class="tick-item" href="../stories/sisi-peace.html">Sisi Reaffirms Egypt&#x27;s Commitment to Peace With Israel</a><a class="tick-item" href="../stories/punch-flowers.html">Fans Mourn Punch With Flowers at Ichikawa Zoo</a></div></div>
   <button class="ticker-close" id="tickerClose" aria-label="Dismiss breaking news ticker">✕</button>
 </div>
 <main class="view on"><div class="article"><a class="back-btn" href="../index.html">← All stories</a><div><span class="pill">Politics</span></div><h1>Israel’s Record Cabinet: 10 Women Ministers, and a First Female Finance Chief</h1><p class="standfirst">Gadi Eisenkot&#x27;s new Israeli government includes 10 women among its ministers, the most in the country&#x27;s history, including Liran Avisar Ben-Horin as its first female finance minister.</p><div class="byline"><span class="who">By Jay Altaf</span><span class="when">December 11, 2026</span><span class="when">3 min read</span><span class="when">Thynk Unlimited News</span></div><figure class="hero-img"><img src="../assets/israel-record-cabinet.jpg" alt="Ink drawing of women ministers seated in the Knesset beneath an Israeli flag" /><figcaption>Illustration: Thynk Unlimited ink desk.</figcaption></figure><div class="body-copy"><p>JERUSALEM — Israel&#x27;s new government under Prime Minister Gadi Eisenkot, sworn in on Thursday, December 10, includes 10 women among its ministers, the highest number in the country&#x27;s history and about 40 percent of the cabinet. The lineup, unveiled by Eisenkot&#x27;s Yashar party on Wednesday night and approved by the Knesset in a 58-50 confidence vote, also makes Liran Avisar Ben-Horin Israel&#x27;s first female finance minister.</p><p>The previous record was nine women, set by the Bennett-Lapid government. This time the women hold senior as well as social portfolios: alongside Avisar Ben-Horin at finance, Keren Terner serves as transportation minister, and both sit on the eight-member security cabinet that ministers approved as their first decision at the government&#x27;s opening meeting. Other women in the cabinet include Education Minister Adi Altschuler, Heritage Minister Shira Shapira, Energy and Infrastructure Minister Orit Farkash-Hacohen, Labour and Welfare Minister Naama Lazimi and Communications Minister Efrat Rayten, according to published lineups. There are also 33 women serving as members of the Knesset as a whole, the highest number ever.</p><p>“Tonight, we succeeded,” Eisenkot said at the first meeting of Israel&#x27;s 38th government, after ministers posed for the traditional photograph at the President&#x27;s Residence, lit Hanukkah candles with President Isaac Herzog and approved the security cabinet&#x27;s composition. Eisenkot had earlier told reporters he felt a “very heavy responsibility” and would work for all of Israel&#x27;s citizens, pledging to heal divisions and repair the country&#x27;s reputation abroad.</p><p>The record was set by a coalition assembled across Israel&#x27;s political spectrum — Eisenkot&#x27;s centrist Yashar, Yair Lapid&#x27;s Yesh Atid, Avigdor Lieberman&#x27;s secular right-wing Yisrael Beytenu, Yair Golan&#x27;s left-wing Democrats and ultra-Orthodox lawmakers — united mainly by the aim of ousting Benjamin Netanyahu after four years. Eisenkot&#x27;s Yashar won just 21 of the Knesset&#x27;s 120 seats, and the government took office with a razor-thin majority, so its diversity is both its selling point and its fragility.</p><p>What happens next will show whether representation translates into policy. A finance ministry led for the first time by a woman, and a security cabinet with two women among eight members, will face immediate tests on the budget, security and coalition discipline. The photograph at the President&#x27;s Residence made history; governing with this cabinet is the harder part.</p></div><div class="sources"><h3>Sources</h3><ul><li><a href="https://www.ynetnews.com/article/bjb2wpde7l" target="_blank" rel="noopener">Ynet News: Meet Israel’s next government: Eisenkot reveals cabinet with record female representation (December 9, 2026)</a></li><li><a href="https://www.ynetnews.com/article/bjvnwi00lql" target="_blank" rel="noopener">Ynet News: Israel’s new government holds first Cabinet meeting as Eisenkot pledges to serve all (December 2026)</a></li><li><a href="https://www.wcbe.org/npr-news/2026-12-10/what-to-know-about-israels-new-government?_amp=true" target="_blank" rel="noopener">NPR via WCBE: What to know about Israel&#x27;s new government (December 10, 2026)</a></li><li><a href="https://www.thehindu.com/news/international/gadi-eisenkotisraelprime-minister-whoare-ministers-in-new-government/article71803014.ece" target="_blank" rel="noopener">The Hindu: Who is in Israeli Prime Minister Gadi Eisenkot’s new government? (December 2026)</a></li></ul></div><div class="share-row"><span class="lbl">Share</span><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fthynkunlimitednews.com%2Fstories%2Fisrael-record-cabinet.html" target="_blank" rel="noopener">LinkedIn</a><a href="https://twitter.com/intent/tweet?text=Israel%E2%80%99s%20Record%20Cabinet%3A%2010%20Women%20Ministers%2C%20and%20a%20First%20Female%20Finance%20Chief%20%E2%80%94%20Thynk%20Unlimited%20News&amp;url=https%3A%2F%2Fthynkunlimitednews.com%2Fstories%2Fisrael-record-cabinet.html" target="_blank" rel="noopener">X</a><a href="https://wa.me/?text=Israel%E2%80%99s%20Record%20Cabinet%3A%2010%20Women%20Ministers%2C%20and%20a%20First%20Female%20Finance%20Chief%20%E2%80%94%20Thynk%20Unlimited%20News%0Ahttps%3A//thynkunlimitednews.com/stories/israel-record-cabinet.html" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:?subject=Israel%E2%80%99s%20Record%20Cabinet%3A%2010%20Women%20Ministers%2C%20and%20a%20First%20Female%20Finance%20Chief&amp;body=Israel%E2%80%99s%20Record%20Cabinet%3A%2010%20Women%20Ministers%2C%20and%20a%20First%20Female%20Finance%20Chief%20%E2%80%94%20Thynk%20Unlimited%20News%0Ahttps%3A//thynkunlimitednews.com/stories/israel-record-cabinet.html">Email</a><button id="copyLink" data-copy="Israel’s Record Cabinet: 10 Women Ministers, and a First Female Finance Chief — Thynk Unlimited News
@@ -483,5 +503,44 @@ document.querySelectorAll('.faq-q').forEach(function(q){
     var item=q.parentElement,open=item.classList.toggle('open');
     q.setAttribute('aria-expanded',open);});});
 </script>
+
+
+<!--ticker-cinematic-js-start--><script>
+(function(){
+  var ticker=document.getElementById('ticker'),track=document.getElementById('tickerTrack');
+  if(!ticker||!track)return;
+  var items=[].slice.call(track.querySelectorAll('.tick-item'));
+  if(!items.length)return;
+  var half=items.length/2,pool=items;
+  if(items.length%2===0&&items.slice(0,half).every(function(a,i){
+    return a.getAttribute('href')===items[i+half].getAttribute('href')&&a.textContent===items[i+half].textContent;})){
+    pool=items.slice(0,half);
+  }
+  track.innerHTML='';pool.forEach(function(a){track.appendChild(a.cloneNode(true));});
+  pool=[].slice.call(track.querySelectorAll('.tick-item'));
+  ticker.classList.add('cine-mode');
+  var idx=0,timer=null,paused=false;
+  function show(i){
+    pool.forEach(function(a){a.classList.remove('cine-current','cine-leaving');});
+    idx=((i%pool.length)+pool.length)%pool.length;
+    pool[idx].classList.add('cine-current');
+    ticker.classList.remove('cine-in');void ticker.offsetWidth;ticker.classList.add('cine-in');
+    setTimeout(function(){ticker.classList.remove('cine-in');},1200);
+  }
+  function schedule(){
+    clearTimeout(timer);
+    if(paused||pool.length<2)return;
+    timer=setTimeout(function(){
+      pool[idx].classList.remove('cine-current');pool[idx].classList.add('cine-leaving');
+      timer=setTimeout(function(){show(idx+1);schedule();},450);
+    },4550);
+  }
+  ticker.addEventListener('mouseenter',function(){paused=true;clearTimeout(timer);});
+  ticker.addEventListener('mouseleave',function(){paused=false;show(idx);schedule();});
+  ticker.addEventListener('focusin',function(){paused=true;clearTimeout(timer);});
+  ticker.addEventListener('focusout',function(){paused=false;schedule();});
+  show(Math.floor(Date.now()/3600000)%pool.length);schedule();
+})();
+</script><!--ticker-cinematic-js-end-->
 </body>
 </html>
