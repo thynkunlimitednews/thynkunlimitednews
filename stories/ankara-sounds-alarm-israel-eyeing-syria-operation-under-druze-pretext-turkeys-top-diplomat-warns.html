@@ -343,6 +343,26 @@ a.card,a.lead,a.cat-lead{display:block}
 .promo-related a:hover{text-decoration:underline}
 .ink-grid a{display:block}
 .view{display:block}
+
+
+/*ticker-cinematic-start*/
+.ticker{position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(217,4,41,.55),0 6px 22px rgba(0,0,0,.22)}
+.ticker::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.20) 50%,transparent 65%);transform:translateX(-120%);opacity:0;z-index:3}
+.ticker.cine-in::after{animation:cineSweep 1.1s ease both}
+@keyframes cineSweep{0%{transform:translateX(-120%);opacity:0}25%{opacity:1}100%{transform:translateX(120%);opacity:0}}
+.ticker-label{box-shadow:0 0 18px rgba(217,4,41,.75)}
+.ticker-label .dot{box-shadow:0 0 10px #fff,0 0 18px rgba(255,77,109,.9)}
+.ticker-viewport{-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.ticker.cine-mode .ticker-track{animation:none;width:100%;min-width:0}
+.ticker.cine-mode .tick-item{display:none;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.ticker.cine-mode .tick-item.cine-current{display:flex;animation:cineItem .85s cubic-bezier(.16,1,.3,1) both}
+.ticker.cine-mode .tick-item.cine-leaving{display:flex;animation:cineLeave .45s ease both}
+@keyframes cineItem{0%{opacity:0;transform:translateX(46px) translateY(10px) scale(.97);filter:blur(6px) brightness(1.8);text-shadow:0 0 18px rgba(245,197,24,.95),0 0 34px rgba(217,4,41,.85)}55%{opacity:1;filter:blur(0) brightness(1.15);text-shadow:0 0 14px rgba(245,197,24,.65)}100%{opacity:1;transform:translateX(0) translateY(0) scale(1);filter:none;text-shadow:none}}
+@keyframes cineLeave{0%{opacity:1;transform:translateX(0);filter:none}100%{opacity:0;transform:translateX(-46px) translateY(-8px) scale(.98);filter:blur(6px) brightness(1.6);text-shadow:0 0 16px rgba(217,4,41,.8)}}
+.ticker-track .tick-item{transition:text-shadow .3s ease}
+.ticker-track .tick-item:hover{text-shadow:0 0 12px rgba(245,197,24,.85)}
+@media(prefers-reduced-motion:reduce){.ticker.cine-mode .tick-item.cine-current,.ticker.cine-mode .tick-item.cine-leaving,.ticker.cine-in::after{animation:none}}
+/*ticker-cinematic-end*/
 </style>
 <meta name="google-adsense-account" content="ca-pub-8499064176902152">
 <!-- Google tag (gtag.js) -->
@@ -379,7 +399,7 @@ a.card,a.lead,a.cat-lead{display:block}
 </header>
 <div class="ticker" id="ticker">
   <div class="ticker-label"><span class="dot"></span>BREAKING</div>
-  <div class="ticker-viewport"><div class="ticker-track" id="tickerTrack"><a class="tick-item" href="../stories/uae-eisenkot.html">UAE Leaders Congratulate Israel&#x27;s New Prime Minister Eisenkot</a><a class="tick-item" href="../stories/punch-flowers.html">Fans Mourn Punch With Flowers at Ichikawa Zoo</a><a class="tick-item" href="../stories/barrack-baghdad-erbil.html">US Envoy Tom Barrack to Join Baghdad-Erbil Dialogue</a><a class="tick-item" href="../stories/cuba-pressure.html">U.S. Steps Up Pressure to Change Cuban Leadership, Reports Say</a><a class="tick-item" href="../stories/sisi-peace.html">Sisi Reaffirms Egypt&#x27;s Commitment to Peace With Israel</a><a class="tick-item" href="../stories/serbia-blast.html">Seven Killed in Serbia Explosives Plant Blast</a><a class="tick-item" href="../stories/milwaukee-mosque.html">Armed Man Stops Gunman in Milwaukee Mosque Attack</a><a class="tick-item" href="../stories/jake-paul-bet.html">Jake Paul Bet $1 Million on &#x27;My Dentist&#x27; AJ — and Joshua Beat Fury</a><a class="tick-item" href="../stories/uae-eisenkot.html">UAE Leaders Congratulate Israel&#x27;s New Prime Minister Eisenkot</a><a class="tick-item" href="../stories/punch-flowers.html">Fans Mourn Punch With Flowers at Ichikawa Zoo</a><a class="tick-item" href="../stories/barrack-baghdad-erbil.html">US Envoy Tom Barrack to Join Baghdad-Erbil Dialogue</a><a class="tick-item" href="../stories/cuba-pressure.html">U.S. Steps Up Pressure to Change Cuban Leadership, Reports Say</a><a class="tick-item" href="../stories/sisi-peace.html">Sisi Reaffirms Egypt&#x27;s Commitment to Peace With Israel</a><a class="tick-item" href="../stories/serbia-blast.html">Seven Killed in Serbia Explosives Plant Blast</a><a class="tick-item" href="../stories/milwaukee-mosque.html">Armed Man Stops Gunman in Milwaukee Mosque Attack</a><a class="tick-item" href="../stories/jake-paul-bet.html">Jake Paul Bet $1 Million on &#x27;My Dentist&#x27; AJ — and Joshua Beat Fury</a></div></div>
+  <div class="ticker-viewport"><div class="ticker-track" id="tickerTrack"><a class="tick-item" href="../stories/serbia-blast.html">Seven Killed in Serbia Explosives Plant Blast</a><a class="tick-item" href="../stories/barrack-baghdad-erbil.html">US Envoy Tom Barrack to Join Baghdad-Erbil Dialogue</a><a class="tick-item" href="../stories/uae-eisenkot.html">UAE Leaders Congratulate Israel&#x27;s New Prime Minister Eisenkot</a><a class="tick-item" href="../stories/milwaukee-mosque.html">Armed Man Stops Gunman in Milwaukee Mosque Attack</a><a class="tick-item" href="../stories/beirut-protests.html">Hezbollah Supporters Block Beirut Roads as Protests Enter 11th Day</a><a class="tick-item" href="../stories/cuba-pressure.html">U.S. Steps Up Pressure to Change Cuban Leadership, Reports Say</a><a class="tick-item" href="../stories/sisi-peace.html">Sisi Reaffirms Egypt&#x27;s Commitment to Peace With Israel</a><a class="tick-item" href="../stories/punch-flowers.html">Fans Mourn Punch With Flowers at Ichikawa Zoo</a><a class="tick-item" href="../stories/serbia-blast.html">Seven Killed in Serbia Explosives Plant Blast</a><a class="tick-item" href="../stories/barrack-baghdad-erbil.html">US Envoy Tom Barrack to Join Baghdad-Erbil Dialogue</a><a class="tick-item" href="../stories/uae-eisenkot.html">UAE Leaders Congratulate Israel&#x27;s New Prime Minister Eisenkot</a><a class="tick-item" href="../stories/milwaukee-mosque.html">Armed Man Stops Gunman in Milwaukee Mosque Attack</a><a class="tick-item" href="../stories/beirut-protests.html">Hezbollah Supporters Block Beirut Roads as Protests Enter 11th Day</a><a class="tick-item" href="../stories/cuba-pressure.html">U.S. Steps Up Pressure to Change Cuban Leadership, Reports Say</a><a class="tick-item" href="../stories/sisi-peace.html">Sisi Reaffirms Egypt&#x27;s Commitment to Peace With Israel</a><a class="tick-item" href="../stories/punch-flowers.html">Fans Mourn Punch With Flowers at Ichikawa Zoo</a></div></div>
   <button class="ticker-close" id="tickerClose" aria-label="Dismiss breaking news ticker">✕</button>
 </div>
 <main class="view on"><div class="article"><a class="back-btn" href="../index.html">← All stories</a><div><span class="pill">World</span></div><h1>Ankara Sounds the Alarm: Israel Is Eyeing a Syria Operation Under a Druze Pretext, Turkey&#x27;s Top Diplomat Warns</h1><p class="standfirst">Turkish Foreign Minister Hakan Fidan, a former intelligence chief, says Israel is arming a Druze faction in southern Syria to provoke Damascus and justify military action, and that Turkey has briefed Washington and Europe.</p><div class="byline"><span class="who">By Jay Altaf</span><span class="when">December 2, 2026</span><span class="when">3 min read</span><span class="when">Thynk Unlimited News</span></div><figure class="hero-img"><img src="../assets/stories/ankara-sounds-alarm-israel-eyeing-syria-operation-under-druze-pretext-turkeys-top-diplomat-warns.jpg" alt="Ink illustration: Ankara Sounds the Alarm: Israel Is Eyeing a Syria Operation Under a Druze Pretext, Turkey&#x27;s Top Diplomat Warns" /><figcaption>Illustration: Thynk Unlimited ink desk.</figcaption></figure><div class="body-copy"><p>ANKARA — Turkish Foreign Minister Hakan Fidan has warned that Israel is preparing a possible military operation in Syria, using the &quot;protection&quot; of the Druze community as its pretext. Speaking in an interview with Turkish broadcaster TGRT Haber, reported on November 22, 2026, Fidan said Ankara has shared the scenario with the United States, European governments and regional allies, and that any Israeli action against Syria &quot;will lead to a renewed escalation&quot; and more instability across the region.</p><p>&quot;There is a scenario in which the Israeli army uses this as a pretext to launch an operation against Syria,&quot; Fidan said, adding that &quot;the security of any state cannot be built upon the destabilisation of its neighbours.&quot; Fidan led Turkey&#x27;s National Intelligence Organisation (MIT) before becoming foreign minister in 2023, which gives his assessments particular weight in Ankara.</p><p>His central allegation is that Israel supplies one of three main Druze factions in southern Syria with weapons and ammunition by helicopter every week, aiming to provoke Syrian government forces into a confrontation. The Sweida area, home to most of Syria&#x27;s Druze, is run as a de facto autonomous zone by Sheikh Hikmat al-Hijri, who has aligned himself with Israel, and most of its armed groups belong to the Israel-backed Sweida National Guard.</p><p>The warning follows a year of Israeli military activity in southern Syria. Israel struck Syrian forces in July 2025 during clashes in Sweida, citing the protection of the Druze, and has since held ground beyond the Golan Heights, including Mount Hermon. In August 2026 it bombed the Abu al-Duhur airbase in Idlib province, about 70 kilometres from the Turkish border; Israeli officials said the strike blocked a planned Turkish deployment of radar, air defences and commandos, while Turkey and Syria both denied any plan for a Turkish base there.</p><p>Damascus has recently sent about 1,000 more soldiers to western Sweida, bringing government forces there to roughly 3,000, according to analysts. Syrian Foreign Minister Asaad al-Shaibani, hosted by Fidan in Ankara, accuses Israel of funding militias outside state control and wants Israeli forces pulled back to the lines held before December 2024. Turkey says it is pressing Washington to restrain Israel and backing a Syria-Israel security deal; in the reports reviewed, Israel had not publicly answered Fidan&#x27;s claims.</p></div><div class="sources"><h3>Sources</h3><ul><li><a href="https://www.ynetnews.com/article/13sa1wbem" target="_blank" rel="noopener">Ynetnews: Turkish Foreign Minister - Israel planning military action in Syria and arming Druze groups</a></li><li><a href="https://www.middleeasteye.net/news/Why-Turkey-warning-of-Israeli-military-operation-in-Syria" target="_blank" rel="noopener">Middle East Eye: Why is Turkey warning of an Israeli military operation in Syria?</a></li><li><a href="https://www.timesofisrael.com/liveblog_entry/turkish-foreign-minister-warns-of-potential-israeli-operation-in-syria/" target="_blank" rel="noopener">Times of Israel: Turkish foreign minister warns of potential Israeli operation in Syria</a></li><li><a href="https://www.trtworld.com/article/98a946756f27" target="_blank" rel="noopener">TRT World: What&#x27;s Israel&#x27;s proxy game in Syria, and how is Ankara responding?</a></li><li><a href="https://www.ynetnews.com/article/rklk2dpwze" target="_blank" rel="noopener">Ynetnews: Israel says strike blocked Turkish military buildup</a></li></ul></div><div class="share-row"><span class="lbl">Share</span><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fthynkunlimitednews.com%2Fstories%2Fankara-sounds-alarm-israel-eyeing-syria-operation-under-druze-pretext-turkeys-top-diplomat-warns.html" target="_blank" rel="noopener">LinkedIn</a><a href="https://twitter.com/intent/tweet?text=Ankara%20Sounds%20the%20Alarm%3A%20Israel%20Is%20Eyeing%20a%20Syria%20Operation%20Under%20a%20Druze%20Pretext%2C%20Turkey%27s%20Top%20Diplomat%20Warns%20%E2%80%94%20Thynk%20Unlimited%20News&amp;url=https%3A%2F%2Fthynkunlimitednews.com%2Fstories%2Fankara-sounds-alarm-israel-eyeing-syria-operation-under-druze-pretext-turkeys-top-diplomat-warns.html" target="_blank" rel="noopener">X</a><a href="https://wa.me/?text=Ankara%20Sounds%20the%20Alarm%3A%20Israel%20Is%20Eyeing%20a%20Syria%20Operation%20Under%20a%20Druze%20Pretext%2C%20Turkey%27s%20Top%20Diplomat%20Warns%20%E2%80%94%20Thynk%20Unlimited%20News%0Ahttps%3A//thynkunlimitednews.com/stories/ankara-sounds-alarm-israel-eyeing-syria-operation-under-druze-pretext-turkeys-top-diplomat-warns.html" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:?subject=Ankara%20Sounds%20the%20Alarm%3A%20Israel%20Is%20Eyeing%20a%20Syria%20Operation%20Under%20a%20Druze%20Pretext%2C%20Turkey%27s%20Top%20Diplomat%20Warns&amp;body=Ankara%20Sounds%20the%20Alarm%3A%20Israel%20Is%20Eyeing%20a%20Syria%20Operation%20Under%20a%20Druze%20Pretext%2C%20Turkey%27s%20Top%20Diplomat%20Warns%20%E2%80%94%20Thynk%20Unlimited%20News%0Ahttps%3A//thynkunlimitednews.com/stories/ankara-sounds-alarm-israel-eyeing-syria-operation-under-druze-pretext-turkeys-top-diplomat-warns.html">Email</a><button id="copyLink" data-copy="Ankara Sounds the Alarm: Israel Is Eyeing a Syria Operation Under a Druze Pretext, Turkey&#x27;s Top Diplomat Warns — Thynk Unlimited News
@@ -483,5 +503,44 @@ document.querySelectorAll('.faq-q').forEach(function(q){
     var item=q.parentElement,open=item.classList.toggle('open');
     q.setAttribute('aria-expanded',open);});});
 </script>
+
+
+<!--ticker-cinematic-js-start--><script>
+(function(){
+  var ticker=document.getElementById('ticker'),track=document.getElementById('tickerTrack');
+  if(!ticker||!track)return;
+  var items=[].slice.call(track.querySelectorAll('.tick-item'));
+  if(!items.length)return;
+  var half=items.length/2,pool=items;
+  if(items.length%2===0&&items.slice(0,half).every(function(a,i){
+    return a.getAttribute('href')===items[i+half].getAttribute('href')&&a.textContent===items[i+half].textContent;})){
+    pool=items.slice(0,half);
+  }
+  track.innerHTML='';pool.forEach(function(a){track.appendChild(a.cloneNode(true));});
+  pool=[].slice.call(track.querySelectorAll('.tick-item'));
+  ticker.classList.add('cine-mode');
+  var idx=0,timer=null,paused=false;
+  function show(i){
+    pool.forEach(function(a){a.classList.remove('cine-current','cine-leaving');});
+    idx=((i%pool.length)+pool.length)%pool.length;
+    pool[idx].classList.add('cine-current');
+    ticker.classList.remove('cine-in');void ticker.offsetWidth;ticker.classList.add('cine-in');
+    setTimeout(function(){ticker.classList.remove('cine-in');},1200);
+  }
+  function schedule(){
+    clearTimeout(timer);
+    if(paused||pool.length<2)return;
+    timer=setTimeout(function(){
+      pool[idx].classList.remove('cine-current');pool[idx].classList.add('cine-leaving');
+      timer=setTimeout(function(){show(idx+1);schedule();},450);
+    },4550);
+  }
+  ticker.addEventListener('mouseenter',function(){paused=true;clearTimeout(timer);});
+  ticker.addEventListener('mouseleave',function(){paused=false;show(idx);schedule();});
+  ticker.addEventListener('focusin',function(){paused=true;clearTimeout(timer);});
+  ticker.addEventListener('focusout',function(){paused=false;schedule();});
+  show(Math.floor(Date.now()/3600000)%pool.length);schedule();
+})();
+</script><!--ticker-cinematic-js-end-->
 </body>
 </html>

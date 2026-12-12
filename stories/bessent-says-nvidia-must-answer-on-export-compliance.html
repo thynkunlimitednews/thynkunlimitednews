@@ -343,6 +343,26 @@ a.card,a.lead,a.cat-lead{display:block}
 .promo-related a:hover{text-decoration:underline}
 .ink-grid a{display:block}
 .view{display:block}
+
+
+/*ticker-cinematic-start*/
+.ticker{position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(217,4,41,.55),0 6px 22px rgba(0,0,0,.22)}
+.ticker::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.20) 50%,transparent 65%);transform:translateX(-120%);opacity:0;z-index:3}
+.ticker.cine-in::after{animation:cineSweep 1.1s ease both}
+@keyframes cineSweep{0%{transform:translateX(-120%);opacity:0}25%{opacity:1}100%{transform:translateX(120%);opacity:0}}
+.ticker-label{box-shadow:0 0 18px rgba(217,4,41,.75)}
+.ticker-label .dot{box-shadow:0 0 10px #fff,0 0 18px rgba(255,77,109,.9)}
+.ticker-viewport{-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.ticker.cine-mode .ticker-track{animation:none;width:100%;min-width:0}
+.ticker.cine-mode .tick-item{display:none;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.ticker.cine-mode .tick-item.cine-current{display:flex;animation:cineItem .85s cubic-bezier(.16,1,.3,1) both}
+.ticker.cine-mode .tick-item.cine-leaving{display:flex;animation:cineLeave .45s ease both}
+@keyframes cineItem{0%{opacity:0;transform:translateX(46px) translateY(10px) scale(.97);filter:blur(6px) brightness(1.8);text-shadow:0 0 18px rgba(245,197,24,.95),0 0 34px rgba(217,4,41,.85)}55%{opacity:1;filter:blur(0) brightness(1.15);text-shadow:0 0 14px rgba(245,197,24,.65)}100%{opacity:1;transform:translateX(0) translateY(0) scale(1);filter:none;text-shadow:none}}
+@keyframes cineLeave{0%{opacity:1;transform:translateX(0);filter:none}100%{opacity:0;transform:translateX(-46px) translateY(-8px) scale(.98);filter:blur(6px) brightness(1.6);text-shadow:0 0 16px rgba(217,4,41,.8)}}
+.ticker-track .tick-item{transition:text-shadow .3s ease}
+.ticker-track .tick-item:hover{text-shadow:0 0 12px rgba(245,197,24,.85)}
+@media(prefers-reduced-motion:reduce){.ticker.cine-mode .tick-item.cine-current,.ticker.cine-mode .tick-item.cine-leaving,.ticker.cine-in::after{animation:none}}
+/*ticker-cinematic-end*/
 </style>
 <meta name="google-adsense-account" content="ca-pub-8499064176902152">
 <!-- Google tag (gtag.js) -->
@@ -379,7 +399,7 @@ a.card,a.lead,a.cat-lead{display:block}
 </header>
 <div class="ticker" id="ticker">
   <div class="ticker-label"><span class="dot"></span>BREAKING</div>
-  <div class="ticker-viewport"><div class="ticker-track" id="tickerTrack"><a class="tick-item" href="../stories/uae-eisenkot.html">UAE Leaders Congratulate Israel&#x27;s New Prime Minister Eisenkot</a><a class="tick-item" href="../stories/punch-flowers.html">Fans Mourn Punch With Flowers at Ichikawa Zoo</a><a class="tick-item" href="../stories/barrack-baghdad-erbil.html">US Envoy Tom Barrack to Join Baghdad-Erbil Dialogue</a><a class="tick-item" href="../stories/cuba-pressure.html">U.S. Steps Up Pressure to Change Cuban Leadership, Reports Say</a><a class="tick-item" href="../stories/sisi-peace.html">Sisi Reaffirms Egypt&#x27;s Commitment to Peace With Israel</a><a class="tick-item" href="../stories/serbia-blast.html">Seven Killed in Serbia Explosives Plant Blast</a><a class="tick-item" href="../stories/milwaukee-mosque.html">Armed Man Stops Gunman in Milwaukee Mosque Attack</a><a class="tick-item" href="../stories/jake-paul-bet.html">Jake Paul Bet $1 Million on &#x27;My Dentist&#x27; AJ — and Joshua Beat Fury</a><a class="tick-item" href="../stories/uae-eisenkot.html">UAE Leaders Congratulate Israel&#x27;s New Prime Minister Eisenkot</a><a class="tick-item" href="../stories/punch-flowers.html">Fans Mourn Punch With Flowers at Ichikawa Zoo</a><a class="tick-item" href="../stories/barrack-baghdad-erbil.html">US Envoy Tom Barrack to Join Baghdad-Erbil Dialogue</a><a class="tick-item" href="../stories/cuba-pressure.html">U.S. Steps Up Pressure to Change Cuban Leadership, Reports Say</a><a class="tick-item" href="../stories/sisi-peace.html">Sisi Reaffirms Egypt&#x27;s Commitment to Peace With Israel</a><a class="tick-item" href="../stories/serbia-blast.html">Seven Killed in Serbia Explosives Plant Blast</a><a class="tick-item" href="../stories/milwaukee-mosque.html">Armed Man Stops Gunman in Milwaukee Mosque Attack</a><a class="tick-item" href="../stories/jake-paul-bet.html">Jake Paul Bet $1 Million on &#x27;My Dentist&#x27; AJ — and Joshua Beat Fury</a></div></div>
+  <div class="ticker-viewport"><div class="ticker-track" id="tickerTrack"><a class="tick-item" href="../stories/serbia-blast.html">Seven Killed in Serbia Explosives Plant Blast</a><a class="tick-item" href="../stories/barrack-baghdad-erbil.html">US Envoy Tom Barrack to Join Baghdad-Erbil Dialogue</a><a class="tick-item" href="../stories/uae-eisenkot.html">UAE Leaders Congratulate Israel&#x27;s New Prime Minister Eisenkot</a><a class="tick-item" href="../stories/milwaukee-mosque.html">Armed Man Stops Gunman in Milwaukee Mosque Attack</a><a class="tick-item" href="../stories/beirut-protests.html">Hezbollah Supporters Block Beirut Roads as Protests Enter 11th Day</a><a class="tick-item" href="../stories/cuba-pressure.html">U.S. Steps Up Pressure to Change Cuban Leadership, Reports Say</a><a class="tick-item" href="../stories/sisi-peace.html">Sisi Reaffirms Egypt&#x27;s Commitment to Peace With Israel</a><a class="tick-item" href="../stories/punch-flowers.html">Fans Mourn Punch With Flowers at Ichikawa Zoo</a><a class="tick-item" href="../stories/serbia-blast.html">Seven Killed in Serbia Explosives Plant Blast</a><a class="tick-item" href="../stories/barrack-baghdad-erbil.html">US Envoy Tom Barrack to Join Baghdad-Erbil Dialogue</a><a class="tick-item" href="../stories/uae-eisenkot.html">UAE Leaders Congratulate Israel&#x27;s New Prime Minister Eisenkot</a><a class="tick-item" href="../stories/milwaukee-mosque.html">Armed Man Stops Gunman in Milwaukee Mosque Attack</a><a class="tick-item" href="../stories/beirut-protests.html">Hezbollah Supporters Block Beirut Roads as Protests Enter 11th Day</a><a class="tick-item" href="../stories/cuba-pressure.html">U.S. Steps Up Pressure to Change Cuban Leadership, Reports Say</a><a class="tick-item" href="../stories/sisi-peace.html">Sisi Reaffirms Egypt&#x27;s Commitment to Peace With Israel</a><a class="tick-item" href="../stories/punch-flowers.html">Fans Mourn Punch With Flowers at Ichikawa Zoo</a></div></div>
   <button class="ticker-close" id="tickerClose" aria-label="Dismiss breaking news ticker">✕</button>
 </div>
 <main class="view on"><div class="article"><a class="back-btn" href="../index.html">← All stories</a><div><span class="pill">Tech</span></div><h1>Bessent says Nvidia must answer on company’s culture of compliance with export restrictions</h1><p class="standfirst">The Treasury Secretary said on Fox News that he wants answers from Nvidia&#x27;s board and outside counsel within 10 days, days after Jensen Huang resigned as chief executive.</p><div class="byline"><span class="who">By Jay Altaf</span><span class="when">November 16, 2026</span><span class="when">4 min read</span><span class="when">Thynk Unlimited News</span></div><figure class="hero-img"><img src="../assets/stories/bessent-says-nvidia-must-answer-on-export-compliance.jpg" alt="Ink illustration: Bessent says Nvidia must answer on company’s culture of compliance with export restrictions" /><figcaption>Illustration: Thynk Unlimited ink desk.</figcaption></figure><div class="body-copy"><p>WASHINGTON — U.S. Treasury Secretary Scott Bessent said on Sunday, November 15, 2026, that he wants answers from Nvidia&#x27;s board and outside counsel within 10 days about whether the company had a culture of compliance with U.S. export restrictions on advanced chips. He made the remarks on Fox News&#x27; &quot;a Sunday television interview&quot;: &quot;I think we need answers in the next 10 days from the board and from the outside counsel,&quot; Bessent said, according to reports.</p><p>The comments came three days after Jensen Huang resigned as Nvidia&#x27;s chief executive on Thursday, November 12, following reports of extramarital affairs, reports said, and Bessent said the key issue was not Huang&#x27;s personal conduct. &quot;What&#x27;s more important here is to examine whether Nvidia had a culture of compliance around the US export restrictions,&quot; he said, according to reports; reports said he asked whether Nvidia pursued &quot;seemingly illicit sales to goose their revenues and their earnings,&quot; and he also said Nvidia needed &quot;a dramatic shake-up&quot; and its board should look outside the company for a successor.</p><p>The scrutiny centres on Megaspeed, a Singapore-based data centre company where Alice Huang, who is not related to Jensen Huang, once worked. reports said Washington suspects Megaspeed helped Chinese firms get around export controls by buying Nvidia chips for Southeast Asian data centres and routing them to China; reports said U.S. intelligence sources reportedly believe Alice Huang was recruited by China&#x27;s Ministry of State Security, an allegation Beijing&#x27;s foreign ministry called groundless, and reports said the Justice Department has not reached a conclusion on the espionage allegation. Alice Huang has not publicly commented, according to reports.</p><p>On the rules themselves, Bessent said existing export controls were adequate: &quot;We have all the rules we need; we just need them enforced,&quot; he said, according to reports, and he was quoted as saying: &quot;Nothing above the H200s can be sold to the Chinese.&quot; As background, reports said that in August 2025 Huang lobbied the Trump administration to loosen limits on sales of the H20 chip to China in exchange for the U.S. government taking 15 per cent of the sales, and reports said that in late 2025 President Donald Trump authorized H200 sales to China but not the most advanced chips. Nvidia&#x27;s board has begun its own review: reports said that on November 10 the independent directors hired the law firm Wachtell, Lipton, Rosen &amp; Katz and former acting U.S. Attorney Joon H. Kim for an independent investigation with no completion date given, reports said Nvidia stated late last month it had investigated the Megaspeed allegations the previous year and rejected them, and Nvidia did not immediately respond to a request for comment on Bessent&#x27;s remarks, according to reports. Chief financial officer Colette Kress is serving as interim chief executive.</p><p>Pressure is also building in Washington. reports said a bipartisan group of senators, including Republican Jim Banks and Democrat Elizabeth Warren, wants to use the year-end defence bill to close loopholes in chip export rules; reports quoted Representative John Moolenaar, chair of the House China select committee, as saying Huang and other Nvidia officials agreed to testify before three House committees with no date set, and reported the reports found four federal agencies had pressed the Commerce Department to blacklist Megaspeed but Commerce did not, with Bessent saying: &quot;Commerce had the pen.&quot; Several questions remain open — what form the answers Bessent seeks must take, what consequences would follow if the 10-day window passes without them, and no formal Treasury process is described in the sources reviewed — while Nvidia was due to report quarterly results on Tuesday, November 17, its first under Kress, according to reports, and the board has said it is still selecting a search firm for a permanent chief executive.</p></div><div class="sources"><h3>Sources</h3><ul><li><a href="https://www.aljazeera.com/news/2026/11/15/us-treasury-chief-calls-for-outsider-to-lead-embattled-tech-firm-nvidia" target="_blank" rel="noopener">Al Jazeera: US Treasury chief calls for outsider to lead embattled tech firm Nvidia</a></li><li><a href="https://kuwaittimes.com/article/53719/world/us-treasury-chief-wants-answers-soon-from-nvidia-over-china-chip-sales/" target="_blank" rel="noopener">Kuwait Times: US Treasury chief wants answers soon from Nvidia over China chip sales</a></li><li><a href="https://www.implicator.ai/bessent-nvidia-board-outside-ceo-china-sales/" target="_blank" rel="noopener">Implicator.ai: Bessent, Nvidia board, outside CEO, China sales</a></li></ul></div><div class="share-row"><span class="lbl">Share</span><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fthynkunlimitednews.com%2Fstories%2Fbessent-says-nvidia-must-answer-on-export-compliance.html" target="_blank" rel="noopener">LinkedIn</a><a href="https://twitter.com/intent/tweet?text=Bessent%20says%20Nvidia%20must%20answer%20on%20company%E2%80%99s%20culture%20of%20compliance%20with%20export%20restrictions%20%E2%80%94%20Thynk%20Unlimited%20News&amp;url=https%3A%2F%2Fthynkunlimitednews.com%2Fstories%2Fbessent-says-nvidia-must-answer-on-export-compliance.html" target="_blank" rel="noopener">X</a><a href="https://wa.me/?text=Bessent%20says%20Nvidia%20must%20answer%20on%20company%E2%80%99s%20culture%20of%20compliance%20with%20export%20restrictions%20%E2%80%94%20Thynk%20Unlimited%20News%0Ahttps%3A//thynkunlimitednews.com/stories/bessent-says-nvidia-must-answer-on-export-compliance.html" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:?subject=Bessent%20says%20Nvidia%20must%20answer%20on%20company%E2%80%99s%20culture%20of%20compliance%20with%20export%20restrictions&amp;body=Bessent%20says%20Nvidia%20must%20answer%20on%20company%E2%80%99s%20culture%20of%20compliance%20with%20export%20restrictions%20%E2%80%94%20Thynk%20Unlimited%20News%0Ahttps%3A//thynkunlimitednews.com/stories/bessent-says-nvidia-must-answer-on-export-compliance.html">Email</a><button id="copyLink" data-copy="Bessent says Nvidia must answer on company’s culture of compliance with export restrictions — Thynk Unlimited News
@@ -483,5 +503,44 @@ document.querySelectorAll('.faq-q').forEach(function(q){
     var item=q.parentElement,open=item.classList.toggle('open');
     q.setAttribute('aria-expanded',open);});});
 </script>
+
+
+<!--ticker-cinematic-js-start--><script>
+(function(){
+  var ticker=document.getElementById('ticker'),track=document.getElementById('tickerTrack');
+  if(!ticker||!track)return;
+  var items=[].slice.call(track.querySelectorAll('.tick-item'));
+  if(!items.length)return;
+  var half=items.length/2,pool=items;
+  if(items.length%2===0&&items.slice(0,half).every(function(a,i){
+    return a.getAttribute('href')===items[i+half].getAttribute('href')&&a.textContent===items[i+half].textContent;})){
+    pool=items.slice(0,half);
+  }
+  track.innerHTML='';pool.forEach(function(a){track.appendChild(a.cloneNode(true));});
+  pool=[].slice.call(track.querySelectorAll('.tick-item'));
+  ticker.classList.add('cine-mode');
+  var idx=0,timer=null,paused=false;
+  function show(i){
+    pool.forEach(function(a){a.classList.remove('cine-current','cine-leaving');});
+    idx=((i%pool.length)+pool.length)%pool.length;
+    pool[idx].classList.add('cine-current');
+    ticker.classList.remove('cine-in');void ticker.offsetWidth;ticker.classList.add('cine-in');
+    setTimeout(function(){ticker.classList.remove('cine-in');},1200);
+  }
+  function schedule(){
+    clearTimeout(timer);
+    if(paused||pool.length<2)return;
+    timer=setTimeout(function(){
+      pool[idx].classList.remove('cine-current');pool[idx].classList.add('cine-leaving');
+      timer=setTimeout(function(){show(idx+1);schedule();},450);
+    },4550);
+  }
+  ticker.addEventListener('mouseenter',function(){paused=true;clearTimeout(timer);});
+  ticker.addEventListener('mouseleave',function(){paused=false;show(idx);schedule();});
+  ticker.addEventListener('focusin',function(){paused=true;clearTimeout(timer);});
+  ticker.addEventListener('focusout',function(){paused=false;schedule();});
+  show(Math.floor(Date.now()/3600000)%pool.length);schedule();
+})();
+</script><!--ticker-cinematic-js-end-->
 </body>
 </html>
