@@ -343,6 +343,26 @@ a.card,a.lead,a.cat-lead{display:block}
 .promo-related a:hover{text-decoration:underline}
 .ink-grid a{display:block}
 .view{display:block}
+
+
+/*ticker-cinematic-start*/
+.ticker{position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(217,4,41,.55),0 6px 22px rgba(0,0,0,.22)}
+.ticker::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.20) 50%,transparent 65%);transform:translateX(-120%);opacity:0;z-index:3}
+.ticker.cine-in::after{animation:cineSweep 1.1s ease both}
+@keyframes cineSweep{0%{transform:translateX(-120%);opacity:0}25%{opacity:1}100%{transform:translateX(120%);opacity:0}}
+.ticker-label{box-shadow:0 0 18px rgba(217,4,41,.75)}
+.ticker-label .dot{box-shadow:0 0 10px #fff,0 0 18px rgba(255,77,109,.9)}
+.ticker-viewport{-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.ticker.cine-mode .ticker-track{animation:none;width:100%;min-width:0}
+.ticker.cine-mode .tick-item{display:none;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.ticker.cine-mode .tick-item.cine-current{display:flex;animation:cineItem .85s cubic-bezier(.16,1,.3,1) both}
+.ticker.cine-mode .tick-item.cine-leaving{display:flex;animation:cineLeave .45s ease both}
+@keyframes cineItem{0%{opacity:0;transform:translateX(46px) translateY(10px) scale(.97);filter:blur(6px) brightness(1.8);text-shadow:0 0 18px rgba(245,197,24,.95),0 0 34px rgba(217,4,41,.85)}55%{opacity:1;filter:blur(0) brightness(1.15);text-shadow:0 0 14px rgba(245,197,24,.65)}100%{opacity:1;transform:translateX(0) translateY(0) scale(1);filter:none;text-shadow:none}}
+@keyframes cineLeave{0%{opacity:1;transform:translateX(0);filter:none}100%{opacity:0;transform:translateX(-46px) translateY(-8px) scale(.98);filter:blur(6px) brightness(1.6);text-shadow:0 0 16px rgba(217,4,41,.8)}}
+.ticker-track .tick-item{transition:text-shadow .3s ease}
+.ticker-track .tick-item:hover{text-shadow:0 0 12px rgba(245,197,24,.85)}
+@media(prefers-reduced-motion:reduce){.ticker.cine-mode .tick-item.cine-current,.ticker.cine-mode .tick-item.cine-leaving,.ticker.cine-in::after{animation:none}}
+/*ticker-cinematic-end*/
 </style>
 <meta name="google-adsense-account" content="ca-pub-8499064176902152">
 <!-- Google tag (gtag.js) -->
@@ -379,7 +399,7 @@ a.card,a.lead,a.cat-lead{display:block}
 </header>
 <div class="ticker" id="ticker">
   <div class="ticker-label"><span class="dot"></span>BREAKING</div>
-  <div class="ticker-viewport"><div class="ticker-track" id="tickerTrack"><a class="tick-item" href="../stories/uae-eisenkot.html">UAE Leaders Congratulate Israel&#x27;s New Prime Minister Eisenkot</a><a class="tick-item" href="../stories/punch-flowers.html">Fans Mourn Punch With Flowers at Ichikawa Zoo</a><a class="tick-item" href="../stories/barrack-baghdad-erbil.html">US Envoy Tom Barrack to Join Baghdad-Erbil Dialogue</a><a class="tick-item" href="../stories/cuba-pressure.html">U.S. Steps Up Pressure to Change Cuban Leadership, Reports Say</a><a class="tick-item" href="../stories/sisi-peace.html">Sisi Reaffirms Egypt&#x27;s Commitment to Peace With Israel</a><a class="tick-item" href="../stories/serbia-blast.html">Seven Killed in Serbia Explosives Plant Blast</a><a class="tick-item" href="../stories/milwaukee-mosque.html">Armed Man Stops Gunman in Milwaukee Mosque Attack</a><a class="tick-item" href="../stories/jake-paul-bet.html">Jake Paul Bet $1 Million on &#x27;My Dentist&#x27; AJ — and Joshua Beat Fury</a><a class="tick-item" href="../stories/uae-eisenkot.html">UAE Leaders Congratulate Israel&#x27;s New Prime Minister Eisenkot</a><a class="tick-item" href="../stories/punch-flowers.html">Fans Mourn Punch With Flowers at Ichikawa Zoo</a><a class="tick-item" href="../stories/barrack-baghdad-erbil.html">US Envoy Tom Barrack to Join Baghdad-Erbil Dialogue</a><a class="tick-item" href="../stories/cuba-pressure.html">U.S. Steps Up Pressure to Change Cuban Leadership, Reports Say</a><a class="tick-item" href="../stories/sisi-peace.html">Sisi Reaffirms Egypt&#x27;s Commitment to Peace With Israel</a><a class="tick-item" href="../stories/serbia-blast.html">Seven Killed in Serbia Explosives Plant Blast</a><a class="tick-item" href="../stories/milwaukee-mosque.html">Armed Man Stops Gunman in Milwaukee Mosque Attack</a><a class="tick-item" href="../stories/jake-paul-bet.html">Jake Paul Bet $1 Million on &#x27;My Dentist&#x27; AJ — and Joshua Beat Fury</a></div></div>
+  <div class="ticker-viewport"><div class="ticker-track" id="tickerTrack"><a class="tick-item" href="../stories/serbia-blast.html">Seven Killed in Serbia Explosives Plant Blast</a><a class="tick-item" href="../stories/barrack-baghdad-erbil.html">US Envoy Tom Barrack to Join Baghdad-Erbil Dialogue</a><a class="tick-item" href="../stories/uae-eisenkot.html">UAE Leaders Congratulate Israel&#x27;s New Prime Minister Eisenkot</a><a class="tick-item" href="../stories/milwaukee-mosque.html">Armed Man Stops Gunman in Milwaukee Mosque Attack</a><a class="tick-item" href="../stories/beirut-protests.html">Hezbollah Supporters Block Beirut Roads as Protests Enter 11th Day</a><a class="tick-item" href="../stories/cuba-pressure.html">U.S. Steps Up Pressure to Change Cuban Leadership, Reports Say</a><a class="tick-item" href="../stories/sisi-peace.html">Sisi Reaffirms Egypt&#x27;s Commitment to Peace With Israel</a><a class="tick-item" href="../stories/punch-flowers.html">Fans Mourn Punch With Flowers at Ichikawa Zoo</a><a class="tick-item" href="../stories/serbia-blast.html">Seven Killed in Serbia Explosives Plant Blast</a><a class="tick-item" href="../stories/barrack-baghdad-erbil.html">US Envoy Tom Barrack to Join Baghdad-Erbil Dialogue</a><a class="tick-item" href="../stories/uae-eisenkot.html">UAE Leaders Congratulate Israel&#x27;s New Prime Minister Eisenkot</a><a class="tick-item" href="../stories/milwaukee-mosque.html">Armed Man Stops Gunman in Milwaukee Mosque Attack</a><a class="tick-item" href="../stories/beirut-protests.html">Hezbollah Supporters Block Beirut Roads as Protests Enter 11th Day</a><a class="tick-item" href="../stories/cuba-pressure.html">U.S. Steps Up Pressure to Change Cuban Leadership, Reports Say</a><a class="tick-item" href="../stories/sisi-peace.html">Sisi Reaffirms Egypt&#x27;s Commitment to Peace With Israel</a><a class="tick-item" href="../stories/punch-flowers.html">Fans Mourn Punch With Flowers at Ichikawa Zoo</a></div></div>
   <button class="ticker-close" id="tickerClose" aria-label="Dismiss breaking news ticker">✕</button>
 </div>
 <main class="view on"><div class="article"><a class="back-btn" href="../index.html">← All stories</a><div><span class="pill">Business</span></div><h1>Jobless Claims Tumble to 181,000, the Lowest in More Than 57 Years, on the Eve of the November Jobs Report</h1><p class="standfirst">Fewer Americans filed for unemployment benefits last week than at any time since May 1969, the Labor Department says, though the Thanksgiving holiday may have exaggerated the drop.</p><div class="byline"><span class="who">By Jay Altaf</span><span class="when">December 4, 2026</span><span class="when">2 min read</span><span class="when">Thynk Unlimited News</span></div><figure class="hero-img"><img src="../assets/stories/jobless-claims-tumble-to-181000-lowest-in-more-than-57-years-on-eve-of-november-jobs-report.jpg" alt="Ink illustration: Jobless Claims Tumble to 181,000, the Lowest in More Than 57 Years, on the Eve of the November Jobs Report" /><figcaption>Illustration: Thynk Unlimited ink desk.</figcaption></figure><div class="body-copy"><p>WASHINGTON — Initial U.S. jobless claims fell by 10,000 to a seasonally adjusted 181,000 in the week ended November 28, the lowest level since May 1969, the Labor Department reported on Thursday, December 3, 2026. Economists polled by LSEG had expected 195,000, and the data arrived a day before the government&#x27;s November jobs report, due Friday, December 4.</p><p>Thanksgiving may be flattering the number. reports note that claims data is volatile around holidays, and reports said the holiday likely distorted the seasonal adjustment and exaggerated the decline. The prior week was also revised up by 2,000 to 191,000, accounting for part of the latest drop, while the four-week average, which smooths out some of the noise, fell by 2,500 to 194,000.</p><p>&quot;With demand for labor edging higher, the balance of risks is for a lower unemployment rate,&quot; said Matthew Martin, senior U.S. economist at Oxford Economics. Not every signal is rosy: continuing claims, which track people who remain on benefits, rose by 44,000 to 1.73 million in the week ended November 21, above the 1.72 million economists expected, and the median spell of unemployment reached 11.9 weeks in October, the longest since November 2021.</p><p>Analysts describe a labour market with few layoffs but slow hiring — often called &quot;low-hire, low-fire&quot; — and initial claims have stayed relatively low since mid-July. For the jobs report, LSEG economists expect about 90,000 jobs added, including 86,000 in the private sector, after an initial 165,000 in October, with the unemployment rate expected to hold near 4.1 percent.</p><p>The numbers matter for the Federal Reserve, which meets on December 8 and 9: the CME FedWatch tool showed about a 93.5 percent chance of a quarter-point rate increase, and Martin also expects a 25-basis-point hike. The next weekly claims report is due on Thursday, December 10, the day after the Fed&#x27;s decision.</p></div><div class="sources"><h3>Sources</h3><ul><li><a href="https://www.foxbusiness.com/economy/jobless-claims-plunge-lowest-level-since-1969" target="_blank" rel="noopener">Fox Business: Jobless claims hit 181,000, a low since 1969, ahead of November jobs report</a></li><li><a href="https://www.roic.ai/news/us-jobless-claims-plunge-to-181000-lowest-since-1969-but-continuing-claims-rise-12-03-2026" target="_blank" rel="noopener">ROIC: US jobless claims plunge to 181,000, lowest since 1969, but continuing claims rise</a></li><li><a href="https://startupfortune.com/us-jobless-claims-fall-to-181000-a-57-year-low-a-week-before-the-feds-december-9-meeting/" target="_blank" rel="noopener">Startup Fortune: US jobless claims fall to 181,000, a 57-year low, a week before the Fed&#x27;s December 9 meeting</a></li></ul></div><div class="share-row"><span class="lbl">Share</span><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fthynkunlimitednews.com%2Fstories%2Fjobless-claims-tumble-to-181000-lowest-in-more-than-57-years-on-eve-of-november-jobs-report.html" target="_blank" rel="noopener">LinkedIn</a><a href="https://twitter.com/intent/tweet?text=Jobless%20Claims%20Tumble%20to%20181%2C000%2C%20the%20Lowest%20in%20More%20Than%2057%20Years%2C%20on%20the%20Eve%20of%20the%20November%20Jobs%20Report%20%E2%80%94%20Thynk%20Unlimited%20News&amp;url=https%3A%2F%2Fthynkunlimitednews.com%2Fstories%2Fjobless-claims-tumble-to-181000-lowest-in-more-than-57-years-on-eve-of-november-jobs-report.html" target="_blank" rel="noopener">X</a><a href="https://wa.me/?text=Jobless%20Claims%20Tumble%20to%20181%2C000%2C%20the%20Lowest%20in%20More%20Than%2057%20Years%2C%20on%20the%20Eve%20of%20the%20November%20Jobs%20Report%20%E2%80%94%20Thynk%20Unlimited%20News%0Ahttps%3A//thynkunlimitednews.com/stories/jobless-claims-tumble-to-181000-lowest-in-more-than-57-years-on-eve-of-november-jobs-report.html" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:?subject=Jobless%20Claims%20Tumble%20to%20181%2C000%2C%20the%20Lowest%20in%20More%20Than%2057%20Years%2C%20on%20the%20Eve%20of%20the%20November%20Jobs%20Report&amp;body=Jobless%20Claims%20Tumble%20to%20181%2C000%2C%20the%20Lowest%20in%20More%20Than%2057%20Years%2C%20on%20the%20Eve%20of%20the%20November%20Jobs%20Report%20%E2%80%94%20Thynk%20Unlimited%20News%0Ahttps%3A//thynkunlimitednews.com/stories/jobless-claims-tumble-to-181000-lowest-in-more-than-57-years-on-eve-of-november-jobs-report.html">Email</a><button id="copyLink" data-copy="Jobless Claims Tumble to 181,000, the Lowest in More Than 57 Years, on the Eve of the November Jobs Report — Thynk Unlimited News
@@ -483,5 +503,44 @@ document.querySelectorAll('.faq-q').forEach(function(q){
     var item=q.parentElement,open=item.classList.toggle('open');
     q.setAttribute('aria-expanded',open);});});
 </script>
+
+
+<!--ticker-cinematic-js-start--><script>
+(function(){
+  var ticker=document.getElementById('ticker'),track=document.getElementById('tickerTrack');
+  if(!ticker||!track)return;
+  var items=[].slice.call(track.querySelectorAll('.tick-item'));
+  if(!items.length)return;
+  var half=items.length/2,pool=items;
+  if(items.length%2===0&&items.slice(0,half).every(function(a,i){
+    return a.getAttribute('href')===items[i+half].getAttribute('href')&&a.textContent===items[i+half].textContent;})){
+    pool=items.slice(0,half);
+  }
+  track.innerHTML='';pool.forEach(function(a){track.appendChild(a.cloneNode(true));});
+  pool=[].slice.call(track.querySelectorAll('.tick-item'));
+  ticker.classList.add('cine-mode');
+  var idx=0,timer=null,paused=false;
+  function show(i){
+    pool.forEach(function(a){a.classList.remove('cine-current','cine-leaving');});
+    idx=((i%pool.length)+pool.length)%pool.length;
+    pool[idx].classList.add('cine-current');
+    ticker.classList.remove('cine-in');void ticker.offsetWidth;ticker.classList.add('cine-in');
+    setTimeout(function(){ticker.classList.remove('cine-in');},1200);
+  }
+  function schedule(){
+    clearTimeout(timer);
+    if(paused||pool.length<2)return;
+    timer=setTimeout(function(){
+      pool[idx].classList.remove('cine-current');pool[idx].classList.add('cine-leaving');
+      timer=setTimeout(function(){show(idx+1);schedule();},450);
+    },4550);
+  }
+  ticker.addEventListener('mouseenter',function(){paused=true;clearTimeout(timer);});
+  ticker.addEventListener('mouseleave',function(){paused=false;show(idx);schedule();});
+  ticker.addEventListener('focusin',function(){paused=true;clearTimeout(timer);});
+  ticker.addEventListener('focusout',function(){paused=false;schedule();});
+  show(Math.floor(Date.now()/3600000)%pool.length);schedule();
+})();
+</script><!--ticker-cinematic-js-end-->
 </body>
 </html>

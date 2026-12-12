@@ -343,6 +343,26 @@ a.card,a.lead,a.cat-lead{display:block}
 .promo-related a:hover{text-decoration:underline}
 .ink-grid a{display:block}
 .view{display:block}
+
+
+/*ticker-cinematic-start*/
+.ticker{position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(217,4,41,.55),0 6px 22px rgba(0,0,0,.22)}
+.ticker::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.20) 50%,transparent 65%);transform:translateX(-120%);opacity:0;z-index:3}
+.ticker.cine-in::after{animation:cineSweep 1.1s ease both}
+@keyframes cineSweep{0%{transform:translateX(-120%);opacity:0}25%{opacity:1}100%{transform:translateX(120%);opacity:0}}
+.ticker-label{box-shadow:0 0 18px rgba(217,4,41,.75)}
+.ticker-label .dot{box-shadow:0 0 10px #fff,0 0 18px rgba(255,77,109,.9)}
+.ticker-viewport{-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.ticker.cine-mode .ticker-track{animation:none;width:100%;min-width:0}
+.ticker.cine-mode .tick-item{display:none;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.ticker.cine-mode .tick-item.cine-current{display:flex;animation:cineItem .85s cubic-bezier(.16,1,.3,1) both}
+.ticker.cine-mode .tick-item.cine-leaving{display:flex;animation:cineLeave .45s ease both}
+@keyframes cineItem{0%{opacity:0;transform:translateX(46px) translateY(10px) scale(.97);filter:blur(6px) brightness(1.8);text-shadow:0 0 18px rgba(245,197,24,.95),0 0 34px rgba(217,4,41,.85)}55%{opacity:1;filter:blur(0) brightness(1.15);text-shadow:0 0 14px rgba(245,197,24,.65)}100%{opacity:1;transform:translateX(0) translateY(0) scale(1);filter:none;text-shadow:none}}
+@keyframes cineLeave{0%{opacity:1;transform:translateX(0);filter:none}100%{opacity:0;transform:translateX(-46px) translateY(-8px) scale(.98);filter:blur(6px) brightness(1.6);text-shadow:0 0 16px rgba(217,4,41,.8)}}
+.ticker-track .tick-item{transition:text-shadow .3s ease}
+.ticker-track .tick-item:hover{text-shadow:0 0 12px rgba(245,197,24,.85)}
+@media(prefers-reduced-motion:reduce){.ticker.cine-mode .tick-item.cine-current,.ticker.cine-mode .tick-item.cine-leaving,.ticker.cine-in::after{animation:none}}
+/*ticker-cinematic-end*/
 </style>
 <meta name="google-adsense-account" content="ca-pub-8499064176902152">
 <!-- Google tag (gtag.js) -->
@@ -379,7 +399,7 @@ a.card,a.lead,a.cat-lead{display:block}
 </header>
 <div class="ticker" id="ticker">
   <div class="ticker-label"><span class="dot"></span>BREAKING</div>
-  <div class="ticker-viewport"><div class="ticker-track" id="tickerTrack"><a class="tick-item" href="../stories/uae-eisenkot.html">UAE Leaders Congratulate Israel&#x27;s New Prime Minister Eisenkot</a><a class="tick-item" href="../stories/punch-flowers.html">Fans Mourn Punch With Flowers at Ichikawa Zoo</a><a class="tick-item" href="../stories/barrack-baghdad-erbil.html">US Envoy Tom Barrack to Join Baghdad-Erbil Dialogue</a><a class="tick-item" href="../stories/cuba-pressure.html">U.S. Steps Up Pressure to Change Cuban Leadership, Reports Say</a><a class="tick-item" href="../stories/sisi-peace.html">Sisi Reaffirms Egypt&#x27;s Commitment to Peace With Israel</a><a class="tick-item" href="../stories/serbia-blast.html">Seven Killed in Serbia Explosives Plant Blast</a><a class="tick-item" href="../stories/milwaukee-mosque.html">Armed Man Stops Gunman in Milwaukee Mosque Attack</a><a class="tick-item" href="../stories/jake-paul-bet.html">Jake Paul Bet $1 Million on &#x27;My Dentist&#x27; AJ — and Joshua Beat Fury</a><a class="tick-item" href="../stories/uae-eisenkot.html">UAE Leaders Congratulate Israel&#x27;s New Prime Minister Eisenkot</a><a class="tick-item" href="../stories/punch-flowers.html">Fans Mourn Punch With Flowers at Ichikawa Zoo</a><a class="tick-item" href="../stories/barrack-baghdad-erbil.html">US Envoy Tom Barrack to Join Baghdad-Erbil Dialogue</a><a class="tick-item" href="../stories/cuba-pressure.html">U.S. Steps Up Pressure to Change Cuban Leadership, Reports Say</a><a class="tick-item" href="../stories/sisi-peace.html">Sisi Reaffirms Egypt&#x27;s Commitment to Peace With Israel</a><a class="tick-item" href="../stories/serbia-blast.html">Seven Killed in Serbia Explosives Plant Blast</a><a class="tick-item" href="../stories/milwaukee-mosque.html">Armed Man Stops Gunman in Milwaukee Mosque Attack</a><a class="tick-item" href="../stories/jake-paul-bet.html">Jake Paul Bet $1 Million on &#x27;My Dentist&#x27; AJ — and Joshua Beat Fury</a></div></div>
+  <div class="ticker-viewport"><div class="ticker-track" id="tickerTrack"><a class="tick-item" href="../stories/serbia-blast.html">Seven Killed in Serbia Explosives Plant Blast</a><a class="tick-item" href="../stories/barrack-baghdad-erbil.html">US Envoy Tom Barrack to Join Baghdad-Erbil Dialogue</a><a class="tick-item" href="../stories/uae-eisenkot.html">UAE Leaders Congratulate Israel&#x27;s New Prime Minister Eisenkot</a><a class="tick-item" href="../stories/milwaukee-mosque.html">Armed Man Stops Gunman in Milwaukee Mosque Attack</a><a class="tick-item" href="../stories/beirut-protests.html">Hezbollah Supporters Block Beirut Roads as Protests Enter 11th Day</a><a class="tick-item" href="../stories/cuba-pressure.html">U.S. Steps Up Pressure to Change Cuban Leadership, Reports Say</a><a class="tick-item" href="../stories/sisi-peace.html">Sisi Reaffirms Egypt&#x27;s Commitment to Peace With Israel</a><a class="tick-item" href="../stories/punch-flowers.html">Fans Mourn Punch With Flowers at Ichikawa Zoo</a><a class="tick-item" href="../stories/serbia-blast.html">Seven Killed in Serbia Explosives Plant Blast</a><a class="tick-item" href="../stories/barrack-baghdad-erbil.html">US Envoy Tom Barrack to Join Baghdad-Erbil Dialogue</a><a class="tick-item" href="../stories/uae-eisenkot.html">UAE Leaders Congratulate Israel&#x27;s New Prime Minister Eisenkot</a><a class="tick-item" href="../stories/milwaukee-mosque.html">Armed Man Stops Gunman in Milwaukee Mosque Attack</a><a class="tick-item" href="../stories/beirut-protests.html">Hezbollah Supporters Block Beirut Roads as Protests Enter 11th Day</a><a class="tick-item" href="../stories/cuba-pressure.html">U.S. Steps Up Pressure to Change Cuban Leadership, Reports Say</a><a class="tick-item" href="../stories/sisi-peace.html">Sisi Reaffirms Egypt&#x27;s Commitment to Peace With Israel</a><a class="tick-item" href="../stories/punch-flowers.html">Fans Mourn Punch With Flowers at Ichikawa Zoo</a></div></div>
   <button class="ticker-close" id="tickerClose" aria-label="Dismiss breaking news ticker">✕</button>
 </div>
 <main class="view on"><div class="article"><a class="back-btn" href="../index.html">← All stories</a><div><span class="pill">Politics</span></div><h1>John Bolton Sentenced to Six Months in Prison for Mishandling Classified Information</h1><p class="standfirst">The former national security adviser must report to prison by February 8 and pay $2.25 million in restitution; Trump called him &#x27;a total sleazebag.&#x27;</p><div class="byline"><span class="who">By Jay Altaf</span><span class="when">December 4, 2026</span><span class="when">2 min read</span><span class="when">Thynk Unlimited News</span></div><figure class="hero-img"><img src="../assets/stories/john-bolton-sentenced-to-six-months-in-prison-for-mishandling-classified-information.jpg" alt="Ink illustration: John Bolton Sentenced to Six Months in Prison for Mishandling Classified Information" /><figcaption>Illustration: Thynk Unlimited ink desk.</figcaption></figure><div class="body-copy"><p>GREENBELT, Maryland — A federal judge on Friday, December 4, 2026, sentenced John Bolton, President Donald Trump&#x27;s former national security adviser, to six months in federal prison for illegally retaining national defense information. U.S. District Judge Theodore Chuang handed down the sentence in Greenbelt, Maryland, and Bolton is expected to report to prison by February 8, according to Yahoo News.</p><p>Chuang said probation, which Bolton&#x27;s lawyers had sought, would be &quot;insufficient&quot; and that &quot;some term of imprisonment&quot; was warranted. Prosecutors had asked for five years, the cap under his plea agreement, arguing Bolton &quot;directly jeopardized U.S. national security for personal gain.&quot; The sentence also includes $2.25 million in restitution, forfeiture of retirement pay and up to 100 hours of community service.</p><p>Bolton pleaded guilty in June to one count of illegally keeping national defense information, after first pleading not guilty to a 2025 indictment charging eight counts of transmitting and ten counts of retaining such material. Prosecutors said he used personal email accounts to send diary-style entries about his White House work, including information marked top secret, to family members, and that a hacker associated with Iran breached his personal email after he left the administration; there is no evidence his family members shared the information.</p><p>At the hearing Bolton apologised. &quot;I would never intentionally hurt the country that I love so dearly, but I was wrong,&quot; he said, adding that he &quot;erred seriously&quot; and was &quot;profoundly sorry.&quot; His filing included support letters, including one from former Vice President Mike Pence. Attorney General Todd Blanche said Bolton &quot;betrayed that trust risking our national security and lives,&quot; and on Truth Social Trump called Bolton &quot;a total sleazebag,&quot; saying: &quot;He did not serve our Country well and, when you don&#x27;t, this is what should happen!&quot;</p><p>Bolton was Trump&#x27;s national security adviser from 2018 to 2019 and was fired over disagreements on Iran, Afghanistan and North Korea, later becoming a leading critic and writing The Room Where It Happened. He has argued that the administration weaponised the Justice Department against its enemies, although reports noted the investigation began under the Biden administration.</p></div><div class="sources"><h3>Sources</h3><ul><li><a href="https://www.yahoo.com/news/politics/article/john-bolton-trumps-former-national-security-adviser-sentenced-to-6-months-in-prison-for-mishandling-classified-material-182942016.html" target="_blank" rel="noopener">Yahoo News: John Bolton, Trump’s former national security adviser, sentenced to 6 months in prison</a></li><li><a href="https://www.axios.com/2026/12/04/john-bolton-sentenced-six-months-classified-information" target="_blank" rel="noopener">Axios: John Bolton sentenced to six months for classified information</a></li><li><a href="https://en.wikipedia.org/wiki/Prosecution_of_John_Bolton" target="_blank" rel="noopener">Wikipedia: Prosecution of John Bolton</a></li></ul></div><div class="share-row"><span class="lbl">Share</span><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fthynkunlimitednews.com%2Fstories%2Fjohn-bolton-sentenced-to-six-months-in-prison-for-mishandling-classified-information.html" target="_blank" rel="noopener">LinkedIn</a><a href="https://twitter.com/intent/tweet?text=John%20Bolton%20Sentenced%20to%20Six%20Months%20in%20Prison%20for%20Mishandling%20Classified%20Information%20%E2%80%94%20Thynk%20Unlimited%20News&amp;url=https%3A%2F%2Fthynkunlimitednews.com%2Fstories%2Fjohn-bolton-sentenced-to-six-months-in-prison-for-mishandling-classified-information.html" target="_blank" rel="noopener">X</a><a href="https://wa.me/?text=John%20Bolton%20Sentenced%20to%20Six%20Months%20in%20Prison%20for%20Mishandling%20Classified%20Information%20%E2%80%94%20Thynk%20Unlimited%20News%0Ahttps%3A//thynkunlimitednews.com/stories/john-bolton-sentenced-to-six-months-in-prison-for-mishandling-classified-information.html" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:?subject=John%20Bolton%20Sentenced%20to%20Six%20Months%20in%20Prison%20for%20Mishandling%20Classified%20Information&amp;body=John%20Bolton%20Sentenced%20to%20Six%20Months%20in%20Prison%20for%20Mishandling%20Classified%20Information%20%E2%80%94%20Thynk%20Unlimited%20News%0Ahttps%3A//thynkunlimitednews.com/stories/john-bolton-sentenced-to-six-months-in-prison-for-mishandling-classified-information.html">Email</a><button id="copyLink" data-copy="John Bolton Sentenced to Six Months in Prison for Mishandling Classified Information — Thynk Unlimited News
@@ -483,5 +503,44 @@ document.querySelectorAll('.faq-q').forEach(function(q){
     var item=q.parentElement,open=item.classList.toggle('open');
     q.setAttribute('aria-expanded',open);});});
 </script>
+
+
+<!--ticker-cinematic-js-start--><script>
+(function(){
+  var ticker=document.getElementById('ticker'),track=document.getElementById('tickerTrack');
+  if(!ticker||!track)return;
+  var items=[].slice.call(track.querySelectorAll('.tick-item'));
+  if(!items.length)return;
+  var half=items.length/2,pool=items;
+  if(items.length%2===0&&items.slice(0,half).every(function(a,i){
+    return a.getAttribute('href')===items[i+half].getAttribute('href')&&a.textContent===items[i+half].textContent;})){
+    pool=items.slice(0,half);
+  }
+  track.innerHTML='';pool.forEach(function(a){track.appendChild(a.cloneNode(true));});
+  pool=[].slice.call(track.querySelectorAll('.tick-item'));
+  ticker.classList.add('cine-mode');
+  var idx=0,timer=null,paused=false;
+  function show(i){
+    pool.forEach(function(a){a.classList.remove('cine-current','cine-leaving');});
+    idx=((i%pool.length)+pool.length)%pool.length;
+    pool[idx].classList.add('cine-current');
+    ticker.classList.remove('cine-in');void ticker.offsetWidth;ticker.classList.add('cine-in');
+    setTimeout(function(){ticker.classList.remove('cine-in');},1200);
+  }
+  function schedule(){
+    clearTimeout(timer);
+    if(paused||pool.length<2)return;
+    timer=setTimeout(function(){
+      pool[idx].classList.remove('cine-current');pool[idx].classList.add('cine-leaving');
+      timer=setTimeout(function(){show(idx+1);schedule();},450);
+    },4550);
+  }
+  ticker.addEventListener('mouseenter',function(){paused=true;clearTimeout(timer);});
+  ticker.addEventListener('mouseleave',function(){paused=false;show(idx);schedule();});
+  ticker.addEventListener('focusin',function(){paused=true;clearTimeout(timer);});
+  ticker.addEventListener('focusout',function(){paused=false;schedule();});
+  show(Math.floor(Date.now()/3600000)%pool.length);schedule();
+})();
+</script><!--ticker-cinematic-js-end-->
 </body>
 </html>
