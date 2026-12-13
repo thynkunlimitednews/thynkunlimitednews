@@ -388,6 +388,35 @@ a.card,a.lead,a.cat-lead{display:block}
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Weird Wire | Thynk Unlimited News", "description": "Weird Wire news from Thynk Unlimited — global, U.S. and Canadian reporting. No Noise Inked News", "url": "https://thynkunlimitednews.com/categories/weird-wire.html", "isPartOf": {"@type": "WebSite", "name": "Thynk Unlimited News", "url": "https://thynkunlimitednews.com/"}, "inLanguage": "en-CA"}</script>
 <style id="force-light-only">/*force-light-only-start*/:root{color-scheme:only light!important;--bg:#fff!important;--surface:#fff!important}html{background:#fff!important;color-scheme:only light!important}body{background:#fff!important;color:#111!important}header.site,.drawer,main{background-color:#fff!important;color:#111!important}/*force-light-only-end*/</style>
+<!--thynk-side-panel-css-start--><style id="thynk-side-panel-css">
+.drawer{width:min(400px,94vw);height:100dvh;overflow-y:auto;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;border-right:3px solid #111;scrollbar-width:thin}
+.drawer .inner{padding:calc(10px + env(safe-area-inset-top,0px)) 18px calc(18px + env(safe-area-inset-bottom,0px))}
+.drawer-top{align-items:flex-start}
+.drawer-top .logo-lockup{width:208px;max-width:calc(94vw - 84px)}
+.drawer-close{width:42px;height:42px;flex:none;border:1.5px solid #111;border-radius:50%;
+  font-size:19px;line-height:1;background:#fff;color:#111;cursor:pointer}
+.drawer-close:hover,.drawer-close:active{color:var(--red);border-color:var(--red);background:#fdecef}
+.drawer nav{margin-top:12px}
+.drawer nav::before{content:"Sections";display:block;font-family:var(--ny);font-size:14px;
+  font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--red);
+  padding-bottom:7px;border-bottom:2.5px solid #111}
+.drawer nav a{font-size:clamp(25px,6.4vw,31px);line-height:1.05;padding:7px 10px;
+  margin:0 -10px;width:calc(100% + 20px);min-height:42px}
+.drawer nav a:hover,.drawer nav a:active,.drawer nav a.active,
+.drawer nav a[aria-current="page"]{color:var(--red);background:#fdecef;box-shadow:inset 4px 0 0 var(--red)}
+.drawer .secondary{margin-top:13px;gap:2px 16px}
+.drawer .secondary a{font-size:14px;padding:7px 8px;margin:0 -8px}
+.drawer-socials{margin-top:13px;gap:10px}
+.drawer-socials .socials a{width:36px;height:36px}
+.drawer .tag{margin-top:12px;font-size:13px;line-height:1.5}
+@media(max-height:640px){
+  .drawer nav a{min-height:40px;padding:6px 10px;font-size:clamp(23px,6vw,28px)}
+  .drawer-top .logo-lockup{width:184px}
+  .drawer nav{margin-top:10px}
+  .drawer .secondary,.drawer-socials,.drawer .tag{margin-top:10px}
+}
+</style><!--thynk-side-panel-css-end-->
 </head>
 <body>
 <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Weird Wire News</h1>
