@@ -408,6 +408,30 @@ a.card,a.lead,a.cat-lead{display:block}
 .carousel{height:auto;aspect-ratio:16/9}
 .slide img{width:100%;height:100%;aspect-ratio:16/9;object-fit:cover}
 </style>
+<style id="thynk-carousel-restore">
+/* Thynk carousel RESTORE (user, Dec 14, 2026): the older carousel, exactly
+   as it was before the Dec 14 image-spread fix. The main stylesheet in this
+   file already holds the original pre-fix carousel CSS (fixed 440px frame,
+   620px at >=900px, cover images anchored center 30%, overlay caption,
+   dots, cinematic fade); the spread block later overrode it with a 16:9
+   aspect-ratio box. This block cancels ONLY that spread override, in place,
+   so the carousel renders at its original older size, uniform on every
+   slide. It survives fix_image_spread.py reruns (that script replaces only
+   its own block, which sits earlier in <head>).
+   G20 safeguard (user's one condition): the G20 banner above the carousel
+   always displays in full, and any G20 story slide shows its whole image
+   (contain, no zoom/crop) instead of the cover treatment. */
+#carousel{height:440px;aspect-ratio:auto}
+#carousel .slide img{height:440px;aspect-ratio:auto}
+@media(min-width:900px){
+  #carousel{height:620px}
+  #carousel .slide img{height:620px}
+}
+.g20-banner{overflow:visible}
+.g20-banner img{width:100%;height:auto;max-height:none;object-fit:contain}
+#carousel .slide[href*="g20"] img{object-fit:contain;object-position:center center;background:#fff;transform:none}
+#carousel .slide[href*="g20"].on img{transform:none}
+</style>
 <!--thynk-side-panel-css-start--><style id="thynk-side-panel-css">
 .drawer{width:min(400px,94vw);height:100dvh;overflow-y:auto;overscroll-behavior:contain;
   -webkit-overflow-scrolling:touch;border-right:3px solid #111;scrollbar-width:thin}
