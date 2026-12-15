@@ -51,8 +51,8 @@ img{display:block;max-width:100%}
 /* ---------- Header ---------- */
 header.site{position:sticky;top:0;z-index:60;background:#fff;color:#111}
 .h-main{display:flex;align-items:center;gap:10px;padding:10px 16px 8px;max-width:var(--wrap);margin:0 auto}
-.burger{width:40px;height:40px;display:grid;place-items:center;flex:none;align-self:center;position:relative;z-index:3}
-.burger svg{width:20px;height:20px;display:block}
+.burger{width:52px;height:52px;display:grid;place-items:center;flex:none;align-self:center;position:relative;z-index:3}
+.burger svg{width:30px;height:30px;stroke-width:2.6;display:block}
 .logo-link{flex:1;display:flex;justify-content:center;min-width:0}
 /* Logo lockup: exact transparent master with the tagline set small directly
    under it, justified so the tagline spans the same width as the logo. */
@@ -271,7 +271,7 @@ html,body{touch-action:pan-x pan-y}
 body.locked{overflow:hidden}
 
 /* ---------- Footer ---------- */
-footer.site{background:#fff;color:#111;border-top:3px solid #111;margin-top:64px;padding:48px 0 30px}
+footer.site{background:#fff;color:#111;border-top:1px solid #e3e3e3;margin-top:64px;padding:48px 0 30px}
 .foot-logo{display:inline-block;background:transparent;padding:0}
 .foot-logo .logo-lockup{width:180px;max-width:100%}
 .foot-sub{color:#5c5c5c;font-size:14.5px;line-height:1.6;margin-top:8px;max-width:46ch}
@@ -395,6 +395,14 @@ a.card,a.lead,a.cat-lead{display:block}
 /* Featured stories (user, Dec 15, 2026): a grid-style row of normal-size
    cards above the main grid — no hero treatment, not merged into the grid. */
 .thynk-feat-row{margin:0 0 26px}
+</style>
+
+<style id="thynk-ticker-fit">
+/* Ticker fit (user, Dec 15, 2026): the breaking ticker spans exactly the
+   content column — left edge on the content inset, right edge on the
+   picture/content right edge — with tight spacing above the content. */
+.ticker{width:calc(100% - 32px);max-width:calc(var(--wrap) - 32px);margin:10px auto 12px}
+@media(min-width:900px){.ticker{width:calc(100% - 48px);max-width:calc(var(--wrap) - 48px)}}
 </style>
 <!--thynk-side-panel-css-start--><style id="thynk-side-panel-css">
 .drawer{width:min(400px,94vw);height:100dvh;overflow-y:auto;overscroll-behavior:contain;
