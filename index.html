@@ -411,8 +411,10 @@ a.card,a.lead,a.cat-lead{display:block}
 }
 .g20-banner{overflow:visible}
 .g20-banner img{width:100%;height:auto;max-height:none;object-fit:contain}
-#carousel .slide[href*="g20"] img{object-fit:contain;object-position:center center;background:#fff;transform:none}
-#carousel .slide[href*="g20"].on img{transform:none}
+/* Spread fully (user, Dec 16, 2026): slide drawings fill the carousel frame
+   edge to edge — cover, full width and height, no letterbox/white bands.
+   This supersedes the Dec 14 G20 contain safeguard for slide images. */
+#carousel .slide img{width:100%;object-fit:cover;object-position:center center}
 </style>
 <style id="thynk-grid-fill">
 /* Thynk grid fill (user, Dec 15, 2026): homepage section clusters were a
