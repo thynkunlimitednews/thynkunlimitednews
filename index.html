@@ -432,6 +432,18 @@ a.card,a.lead,a.cat-lead{display:block}
 #carousel .slide[href*="g20"] img{object-fit:contain;object-position:center center;background:#fff;transform:none}
 #carousel .slide[href*="g20"].on img{transform:none}
 </style>
+<style id="thynk-grid-fill">
+/* Thynk grid fill (user, Dec 15, 2026): homepage section clusters were a
+   two-column grid (1.35fr 1fr) whose right column held no content, leaving
+   a large empty gap beside the story cards. Cluster now spans the full
+   content width and the card grid runs three across at desktop widths,
+   keeping the original card size while filling the row edge to edge. */
+@media(min-width:900px){
+  .cluster{grid-template-columns:1fr}
+  .grid2{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+
 <!--thynk-side-panel-css-start--><style id="thynk-side-panel-css">
 .drawer{width:min(400px,94vw);height:100dvh;overflow-y:auto;overscroll-behavior:contain;
   -webkit-overflow-scrolling:touch;border-right:3px solid #111;scrollbar-width:thin}
