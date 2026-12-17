@@ -484,6 +484,12 @@ a.card,a.lead,a.cat-lead{display:block}
 #ticker .ticker-label{background:#d90429;color:#fff;font-weight:800;letter-spacing:.14em;display:flex;align-items:center;gap:8px;padding:0 28px 0 14px;flex:none;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);z-index:2}
 #ticker .ticker-label .dot{width:8px;height:8px;border-radius:50%;background:#fff}
 </style>
+<style id="thynk-cap-fix">
+/* Caption layering (user, Dec 17, 2026): shade and caption must paint ABOVE
+   the slide image's own layer, in DOM order, or the caption is buried. */
+#carousel .slide .shade{position:absolute;inset:0;z-index:2}
+#carousel .slide .cap{position:absolute;left:0;right:0;bottom:0;z-index:3}
+</style>
 </head>
 <body>
 <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Thynk Unlimited News — Global, U.S. and Canadian News</h1>
