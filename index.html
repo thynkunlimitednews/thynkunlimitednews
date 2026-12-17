@@ -405,7 +405,7 @@ a.card,a.lead,a.cat-lead{display:block}
    always displays in full, and any G20 story slide shows its whole image
    (contain, no zoom/crop) instead of the cover treatment. */
 #carousel{height:440px;aspect-ratio:auto}
-#carousel .slide img{height:440px;aspect-ratio:auto;position:relative;z-index:1}
+#carousel .slide img{height:440px;aspect-ratio:auto;position:relative;z-index:1;opacity:1;visibility:visible}
 @media(min-width:900px){
   #carousel{height:620px}
   #carousel .slide img{height:620px}
@@ -487,7 +487,7 @@ a.card,a.lead,a.cat-lead{display:block}
 <style id="thynk-cap-fix">
 /* Caption layering (user, Dec 17, 2026): shade and caption must paint ABOVE
    the slide image's own layer, in DOM order, or the caption is buried. */
-#carousel .slide .shade{position:absolute;inset:0;z-index:2}
+#carousel .slide .shade{position:absolute;inset:0;z-index:2;pointer-events:none}
 #carousel .slide .cap{position:absolute;left:0;right:0;bottom:0;z-index:3}
 </style>
 </head>
